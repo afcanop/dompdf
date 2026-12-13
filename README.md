@@ -1,6 +1,10 @@
 Dompdf
 ======
 
+[![Latest Version](https://img.shields.io/packagist/v/afcanop/dompdf.svg)](https://packagist.org/packages/afcanop/dompdf)
+[![Total Downloads](https://img.shields.io/packagist/dt/afcanop/dompdf.svg)](https://packagist.org/packages/afcanop/dompdf)
+[![License](https://img.shields.io/packagist/l/afcanop/dompdf.svg)](https://packagist.org/packages/afcanop/dompdf)
+
 > **Fork de [dompdf/dompdf](https://github.com/dompdf/dompdf)** con soporte de
 > flexbox y CSS Grid. Los problemas de este fork se reportan en
 > [afcanop/dompdf/issues](https://github.com/afcanop/dompdf/issues); los cambios

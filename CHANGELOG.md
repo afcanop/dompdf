@@ -4,6 +4,11 @@ Cambios de [afcanop/dompdf](https://github.com/afcanop/dompdf) respecto a
 [dompdf/dompdf](https://github.com/dompdf/dompdf). Los cambios del proyecto
 original están en sus [releases](https://github.com/dompdf/dompdf/releases).
 
+## 3.2.1 - 2026-12-13
+
+- Keywords en `composer.json` para la búsqueda de Packagist.
+- Badges de Packagist en el README.
+
 ## 3.2.0 - 2026-12-13
 
 Basada en dompdf 3.1.6. Se instala con `composer require afcanop/dompdf`

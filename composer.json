@@ -2,6 +2,7 @@
     "name": "afcanop/dompdf",
     "type": "library",
     "description": "Fork of dompdf, a CSS 2.1 compliant HTML to PDF converter, with CSS Flexbox and CSS Grid support",
+    "keywords": ["dompdf", "pdf", "html-to-pdf", "flexbox", "css-grid", "subgrid", "laravel"],
     "homepage": "https://github.com/afcanop/dompdf",
     "license": "LGPL-2.1",
     "authors": [
