@@ -1,7 +1,7 @@
 {
-    "name": "dompdf/dompdf",
+    "name": "afcanop/dompdf",
     "type": "library",
-    "description": "DOMPDF is a CSS 2.1 compliant HTML to PDF converter",
+    "description": "Fork of dompdf, a CSS 2.1 compliant HTML to PDF converter, with CSS Flexbox and CSS Grid support",
     "homepage": "https://github.com/afcanop/dompdf",
     "license": "LGPL-2.1",
     "authors": [
@@ -10,6 +10,9 @@
             "homepage": "https://github.com/dompdf/dompdf/blob/master/AUTHORS.md"
         }
     ],
+    "replace": {
+        "dompdf/dompdf": "self.version"
+    },
     "autoload": {
         "psr-4": {
             "Dompdf\\": "src/"

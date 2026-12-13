@@ -92,12 +92,14 @@ Las limitaciones generales de dompdf están en
 
 ### Instalar el fork con Composer
 
-```json
-{
-    "repositories": [{ "type": "vcs", "url": "https://github.com/afcanop/dompdf" }],
-    "require": { "dompdf/dompdf": "dev-master" }
-}
+```bash
+composer require afcanop/dompdf
 ```
+
+El paquete reemplaza a `dompdf/dompdf` y conserva el namespace `Dompdf\`, así
+que el código existente y librerías como `barryvdh/laravel-dompdf` lo usan sin
+cambios. Si ya tiene `dompdf/dompdf` instalado, quítelo antes con
+`composer remove dompdf/dompdf`.
 
 ### Ejemplos
 
@@ -208,10 +210,10 @@ DejaVu Sans, DejaVu Serif, and DejaVu Sans Mono.
 ### Install with composer
 
 To install with [Composer](https://getcomposer.org/), simply require the
-latest version of this package.
+latest version of this package (this fork: `afcanop/dompdf`).
 
 ```bash
-composer require dompdf/dompdf
+composer require afcanop/dompdf
 ```
 
 Make sure that the autoload file from Composer is loaded.

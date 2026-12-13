@@ -4,7 +4,10 @@ Cambios de [afcanop/dompdf](https://github.com/afcanop/dompdf) respecto a
 [dompdf/dompdf](https://github.com/dompdf/dompdf). Los cambios del proyecto
 original están en sus [releases](https://github.com/dompdf/dompdf/releases).
 
-## Sin publicar
+## 3.2.0 - 2026-12-13
+
+Basada en dompdf 3.1.6. Se instala con `composer require afcanop/dompdf`
+(reemplaza a `dompdf/dompdf`).
 
 ### Flexbox (`src/FrameReflower/Flex.php`)
 
