@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<style>
+    body { font: 10pt "DejaVu Sans"; color: #223; }
+    h1 { font-size: 18pt; margin: 0 0 2pt; }
+    h2 { font-size: 12pt; margin: 16pt 0 6pt; color: #2d3a4a; }
+    .nota { color: #667; margin: 0 0 6pt; }
+    var { font-family: "DejaVu Serif"; font-style: italic; }
+    /* En dompdf, el texto de una etiqueta dentro de <sub> o <sup> queda en la
+       línea base si esa etiqueta no hereda el vertical-align */
+    sub var, sup var { vertical-align: inherit; }
+
+    /* Fórmulas con su descripción, en dos columnas */
+    .formulas { display: grid; grid-template-columns: 170pt 1fr; gap: 6pt 14pt; align-items: baseline; }
+    .formulas .f { font-size: 13pt; text-align: center; background: #f4f6ff; padding: 4pt; }
+    .formulas .d { color: #556; }
+
+    /* Matriz: cada elemento a con fila y columna como subíndice */
+    .matriz-envoltura { display: flex; align-items: center; gap: 8pt; font-size: 13pt; }
+    .matriz {
+        display: grid; grid-template-columns: repeat(3, 40pt); gap: 6pt 4pt;
+        border-left: 1.5pt solid #223; border-right: 1.5pt solid #223; padding: 2pt 6pt;
+    }
+    .matriz div { text-align: center; }
+
+    /* Sucesión: los términos se reparten a lo ancho */
+    .sucesion { display: flex; justify-content: space-between; font-size: 13pt; border: 1pt solid #dde; padding: 6pt 10pt; }
+</style>
+</head>
+<body>
+<h1>Matemáticas: índices y exponentes</h1>
+<p class="nota">Subíndices para índices y bases, superíndices para exponentes.
+Se pueden combinar: <var>x</var><sub><var>i</var></sub><sup>2</sup>.</p>
+
+<h2>Fórmulas</h2>
+<div class="formulas">
+    <div class="f"><var>a</var><sup>2</sup> + <var>b</var><sup>2</sup> = <var>c</var><sup>2</sup></div>
+    <div class="d">Teorema de Pitágoras.</div>
+    <div class="f">log<sub>2</sub> 1024 = 10</div>
+    <div class="d">Logaritmo en base 2: la base va como subíndice.</div>
+    <div class="f">Σ<sub><var>i</var>=1</sub><sup><var>n</var></sup> <var>i</var> = <var>n</var>(<var>n</var>+1)/2</div>
+    <div class="d">Suma de los primeros <var>n</var> naturales, con los límites como subíndice y superíndice.</div>
+    <div class="f"><var>x</var><sub>1,2</sub> = (−<var>b</var> ± √Δ) / 2<var>a</var></div>
+    <div class="d">Las dos raíces de una ecuación de segundo grado.</div>
+    <div class="f"><var>e</var><sup><var>i</var>π</sup> + 1 = 0</div>
+    <div class="d">Identidad de Euler.</div>
+    <div class="f"><var>σ</var><sup>2</sup> = Σ (<var>x</var><sub><var>i</var></sub> − <var>μ</var>)<sup>2</sup> / <var>N</var></div>
+    <div class="d">Varianza: un mismo término con subíndice y exponente.</div>
+</div>
+
+<h2>Sucesión</h2>
+<div class="sucesion">
+    <span><var>a</var><sub>1</sub> = 3</span><span><var>a</var><sub>2</sub> = 7</span><span><var>a</var><sub>3</sub> = 11</span>
+    <span>…</span><span><var>a</var><sub><var>n</var></sub> = 4<var>n</var> − 1</span>
+</div>
+
+<h2>Matriz 3 × 3</h2>
+<div class="matriz-envoltura">
+    <span><var>A</var> =</span>
+    <div class="matriz">
+        <div><var>a</var><sub>11</sub></div><div><var>a</var><sub>12</sub></div><div><var>a</var><sub>13</sub></div>
+        <div><var>a</var><sub>21</sub></div><div><var>a</var><sub>22</sub></div><div><var>a</var><sub>23</sub></div>
+        <div><var>a</var><sub>31</sub></div><div><var>a</var><sub>32</sub></div><div><var>a</var><sub>33</sub></div>
+    </div>
+    <span>, det(<var>A</var>) = Σ ±<var>a</var><sub>1<var>j</var></sub><var>a</var><sub>2<var>k</var></sub><var>a</var><sub>3<var>l</var></sub></span>
+</div>
+</body>
+</html>

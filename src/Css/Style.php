@@ -276,8 +276,8 @@ class Style
         "block",
         // "flow-root",
         "list-item",
-        // "flex",
-        // "grid",
+        "flex",
+        "grid",
         "table"
     ];
 
@@ -289,8 +289,8 @@ class Style
     public const INLINE_LEVEL_TYPES = [
         "inline",
         "inline-block",
-        // "inline-flex",
-        // "inline-grid",
+        "inline-flex",
+        "inline-grid",
         "inline-table"
     ];
 
@@ -317,7 +317,7 @@ class Style
     /**
      * List of all block (inner) display types.
      */
-    public const BLOCK_TYPES = ["block", "inline-block", "table-cell", "list-item"];
+    public const BLOCK_TYPES = ["block", "inline-block", "table-cell", "list-item", "flex", "inline-flex", "grid", "inline-grid"];
 
     /**
      * List of all table (inner) display types.
@@ -434,6 +434,46 @@ class Style
             "border_bottom_right_radius",
             "border_bottom_left_radius"
         ],
+        "flex" => [
+            "flex_grow",
+            "flex_shrink",
+            "flex_basis"
+        ],
+        "flex_flow" => [
+            "flex_direction",
+            "flex_wrap"
+        ],
+        "gap" => [
+            "row_gap",
+            "column_gap"
+        ],
+        "grid" => [
+            "grid_template_rows",
+            "grid_template_columns",
+            "grid_template_areas",
+            "grid_auto_rows",
+            "grid_auto_columns",
+            "grid_auto_flow"
+        ],
+        "grid_template" => [
+            "grid_template_rows",
+            "grid_template_columns",
+            "grid_template_areas"
+        ],
+        "grid_area" => [
+            "grid_row_start",
+            "grid_column_start",
+            "grid_row_end",
+            "grid_column_end"
+        ],
+        "grid_column" => [
+            "grid_column_start",
+            "grid_column_end"
+        ],
+        "grid_row" => [
+            "grid_row_start",
+            "grid_row_end"
+        ],
         "font" => [
             "font_family",
             "font_size",
@@ -479,6 +519,9 @@ class Style
      * @var array<string, string>
      */
     protected static $_props_alias = [
+        "grid_gap" => "gap",
+        "grid_row_gap" => "row_gap",
+        "grid_column_gap" => "column_gap",
         "word_wrap"                           => "overflow_wrap",
         "_dompdf_background_image_resolution" => "background_image_resolution",
         "_dompdf_image_resolution"            => "image_resolution",
@@ -908,6 +951,42 @@ class Style
             $d["background_size"] = ["auto", "auto"];
             $d["transform"] = [];
             $d["transform_origin"] = ["50%", "50%", 0.0];
+
+            // Flexbox
+            $d["align_content"] = "normal";
+            $d["align_items"] = "stretch";
+            $d["align_self"] = "auto";
+            $d["column_gap"] = 0.0;
+            $d["flex_basis"] = "auto";
+            $d["flex_direction"] = "row";
+            $d["flex_grow"] = 0.0;
+            $d["flex_shrink"] = 1.0;
+            $d["flex_wrap"] = "nowrap";
+            $d["flex"] = "";
+            $d["flex_flow"] = "";
+            $d["gap"] = "";
+            $d["justify_content"] = "normal";
+            $d["order"] = 0;
+            $d["row_gap"] = 0.0;
+
+            // Grid
+            $d["grid"] = "";
+            $d["grid_area"] = "";
+            $d["grid_auto_flow"] = "row";
+            $d["grid_template"] = "";
+            $d["grid_auto_columns"] = "auto";
+            $d["grid_auto_rows"] = "auto";
+            $d["grid_column"] = "";
+            $d["grid_column_start"] = "auto";
+            $d["grid_column_end"] = "auto";
+            $d["grid_row"] = "";
+            $d["grid_row_start"] = "auto";
+            $d["grid_row_end"] = "auto";
+            $d["grid_template_areas"] = "none";
+            $d["grid_template_columns"] = "none";
+            $d["grid_template_rows"] = "none";
+            $d["justify_items"] = "stretch";
+            $d["justify_self"] = "auto";
 
             // for @font-face
             $d["src"] = "";
@@ -2887,14 +2966,8 @@ class Style
         // appropriate fallback display type
         switch ($val) {
             case "flow-root":
-            case "flex":
-            case "grid":
             case "table-caption":
                 $val = "block";
-                break;
-            case "inline-flex":
-            case "inline-grid":
-                $val = "inline-block";
                 break;
         }
 
@@ -2920,10 +2993,692 @@ class Style
                     return "block";
                 case "inline-table":
                     return "table";
+                case "inline-flex":
+                    return "flex";
+                case "inline-grid":
+                    return "grid";
                 default:
                     return $val;
             }
         }
+    }
+
+    public function is_flex_or_grid_container(): bool
+    {
+        $display = $this->__get("display");
+        return \in_array($display, ["flex", "inline-flex", "grid", "inline-grid"], true);
+    }
+
+    /*======================*/
+
+    // https://www.w3.org/TR/css-flexbox-1/
+
+    private function compute_keyword(string $val, array $map): ?string
+    {
+        return $map[strtolower($val)] ?? null;
+    }
+
+    protected function _compute_flex_direction(string $val)
+    {
+        return $this->compute_keyword($val, [
+            "row" => "row", "row-reverse" => "row-reverse",
+            "column" => "column", "column-reverse" => "column-reverse"
+        ]);
+    }
+
+    protected function _compute_flex_wrap(string $val)
+    {
+        return $this->compute_keyword($val, [
+            "nowrap" => "nowrap", "wrap" => "wrap", "wrap-reverse" => "wrap-reverse"
+        ]);
+    }
+
+    protected function _compute_justify_content(string $val)
+    {
+        return $this->compute_keyword($val, [
+            "normal" => "normal", "stretch" => "normal", "flex-start" => "flex-start", "start" => "flex-start", "left" => "flex-start",
+            "flex-end" => "flex-end", "end" => "flex-end", "right" => "flex-end",
+            "center" => "center",
+            "space-between" => "space-between",
+            "space-around" => "space-around",
+            "space-evenly" => "space-evenly"
+        ]);
+    }
+
+    protected function _compute_align_items(string $val)
+    {
+        return $this->compute_keyword(preg_replace('/\s+/', " ", trim($val)), [
+            "normal" => "stretch", "stretch" => "stretch",
+            "baseline" => "baseline", "first baseline" => "baseline", "last baseline" => "baseline",
+            "flex-start" => "flex-start", "start" => "flex-start",
+            "self-start" => "flex-start", "left" => "flex-start",
+            "flex-end" => "flex-end", "end" => "flex-end", "self-end" => "flex-end", "right" => "flex-end",
+            "center" => "center"
+        ]);
+    }
+
+    protected function _compute_align_content(string $val)
+    {
+        return $this->compute_keyword($val, [
+            "normal" => "normal", "stretch" => "stretch",
+            "flex-start" => "flex-start", "start" => "flex-start", "baseline" => "flex-start",
+            "flex-end" => "flex-end", "end" => "flex-end",
+            "center" => "center",
+            "space-between" => "space-between",
+            "space-around" => "space-around",
+            "space-evenly" => "space-evenly"
+        ]);
+    }
+
+    protected function _compute_align_self(string $val)
+    {
+        return strtolower($val) === "auto" ? "auto" : $this->_compute_align_items($val);
+    }
+
+    protected function _compute_flex_grow(string $val)
+    {
+        return is_numeric($val) && $val >= 0 ? (float) $val : null;
+    }
+
+    protected function _compute_flex_shrink(string $val)
+    {
+        return $this->_compute_flex_grow($val);
+    }
+
+    protected function _compute_flex_basis(string $val)
+    {
+        $val = strtolower($val);
+
+        if ($val === "auto" || $val === "content") {
+            return "auto";
+        }
+
+        return $this->compute_length_percentage_positive($val);
+    }
+
+    protected function _compute_order(string $val)
+    {
+        return preg_match("/^[+-]?\d+$/", $val) ? (int) $val : null;
+    }
+
+    protected function _compute_row_gap(string $val)
+    {
+        $val = strtolower($val);
+
+        return $val === "normal" ? 0.0 : $this->compute_length_percentage_positive($val);
+    }
+
+    protected function _compute_column_gap(string $val)
+    {
+        return $this->_compute_row_gap($val);
+    }
+
+    protected function _set_flex(string $value): array
+    {
+        $value = strtolower($value);
+
+        if ($value === "none" || $value === "auto") {
+            $factor = $value === "auto" ? "1" : "0";
+            return ["flex_grow" => $factor, "flex_shrink" => $factor, "flex_basis" => "auto"];
+        }
+
+        $grow = $shrink = $basis = null;
+
+        foreach ($this->parse_property_value($value) as $part) {
+            if (is_numeric($part) && $grow === null) {
+                $grow = $part;
+            } elseif (is_numeric($part) && $shrink === null) {
+                $shrink = $part;
+            } elseif ($basis === null && $this->_compute_flex_basis($part) !== null) {
+                $basis = $part;
+            } else {
+                return [];
+            }
+        }
+
+        return [
+            "flex_grow" => $grow ?? "1",
+            "flex_shrink" => $shrink ?? "1",
+            "flex_basis" => $basis ?? "0"
+        ];
+    }
+
+    protected function _set_flex_flow(string $value): array
+    {
+        $props = [];
+
+        foreach ($this->parse_property_value($value) as $part) {
+            if (!isset($props["flex_direction"]) && $this->_compute_flex_direction($part) !== null) {
+                $props["flex_direction"] = $part;
+            } elseif (!isset($props["flex_wrap"]) && $this->_compute_flex_wrap($part) !== null) {
+                $props["flex_wrap"] = $part;
+            } else {
+                return [];
+            }
+        }
+
+        return $props;
+    }
+
+    protected function _set_gap(string $value): array
+    {
+        $parts = $this->parse_property_value($value);
+
+        if (\count($parts) < 1 || \count($parts) > 2) {
+            return [];
+        }
+
+        return ["row_gap" => $parts[0], "column_gap" => $parts[1] ?? $parts[0]];
+    }
+
+    /*======================*/
+
+    // https://www.w3.org/TR/css-grid-1/
+
+    /**
+     * Parse a track list.
+     *
+     * Each track is a pair `[min, max]` of sizing functions, which are `auto`,
+     * `min-content`, `max-content`, a length, a percentage, or a flex factor
+     * such as `1fr`.
+     *
+     * Line names are kept as given, as they are case-sensitive.
+     *
+     * shortcut: no `fit-content()`.
+     *
+     * @return array|null `[tracks, repetition, names]`, where `names` maps each
+     *                    line name to the indices of its lines, and `repetition`
+     *                    is `null` or `[index, tracks, fit, names, names after]`
+     *                    for `auto-fill` and `auto-fit`. The names after it are
+     *                    counted without the repeated tracks.
+     */
+    public function parse_grid_tracks(string $value): ?array
+    {
+        $tracks = [];
+        $repetition = null;
+        $names = [];
+        $after = [];
+        $add_name = function (string $name, int $line) use (&$names, &$after, &$repetition) {
+            if ($repetition === null) {
+                $names[$name][] = $line;
+            } else {
+                $after[$name][] = $line;
+            }
+        };
+
+        foreach ($this->split_grid_tracks($value) as $part) {
+            if ($part[0] === "[") {
+                if (!preg_match('/^\[\s*((?:' . self::CSS_IDENTIFIER . '\s*)*)\]$/', $part, $match)) {
+                    return null;
+                }
+                foreach (preg_split('/\s+/', $match[1], -1, PREG_SPLIT_NO_EMPTY) as $name) {
+                    $add_name($name, \count($tracks));
+                }
+                continue;
+            }
+
+            if (preg_match('/^repeat\((.*)\)$/is', $part, $match)) {
+                $args = explode(",", $match[1], 2);
+                $count = strtolower(trim($args[0]));
+                $repeated = isset($args[1]) ? $this->parse_grid_tracks($args[1]) : null;
+
+                if ($repeated === null || $repeated[1] !== null) {
+                    return null;
+                }
+
+                if (($count === "auto-fill" || $count === "auto-fit") && $repetition === null) {
+                    $repetition = [\count($tracks), $repeated[0], $count === "auto-fit", $repeated[2]];
+                } elseif (ctype_digit($count) && $count > 0) {
+                    // Limit the size of the grid
+                    for ($i = 0; $i < min((int) $count, 1000); $i++) {
+                        foreach ($repeated[2] as $name => $lines) {
+                            foreach ($lines as $line) {
+                                $add_name($name, \count($tracks) + $line);
+                            }
+                        }
+                        $tracks = array_merge($tracks, $repeated[0]);
+                    }
+                } else {
+                    return null;
+                }
+                continue;
+            }
+
+            $part = strtolower($part);
+
+            if (preg_match('/^minmax\((.*)\)$/s', $part, $match)) {
+                $args = array_map("trim", explode(",", $match[1]));
+
+                if (\count($args) !== 2 || substr($args[0], -2) === "fr"
+                    || !$this->is_grid_breadth($args[0]) || !$this->is_grid_breadth($args[1])
+                ) {
+                    return null;
+                }
+                $tracks[] = $args;
+            } elseif ($this->is_grid_breadth($part)) {
+                $tracks[] = [substr($part, -2) === "fr" ? "auto" : $part, $part];
+            } else {
+                return null;
+            }
+        }
+
+        foreach ($names as $name => $lines) {
+            $names[$name] = array_values(array_unique($lines));
+        }
+        if ($repetition !== null) {
+            $repetition[] = $after;
+        }
+
+        return $tracks || $repetition ? [$tracks, $repetition, $names] : null;
+    }
+
+    /**
+     * Split a track list at white space outside of parentheses and brackets.
+     *
+     * @return string[]
+     */
+    private function split_grid_tracks(string $value): array
+    {
+        $parts = [];
+        $current = "";
+        $depth = 0;
+
+        foreach (str_split(trim($value)) as $char) {
+            $space = ctype_space($char);
+            if ($depth === 0 && ($space || $char === "[") && $current !== "") {
+                $parts[] = $current;
+                $current = "";
+            }
+            if ($depth === 0 && $space) {
+                continue;
+            }
+
+            $current .= $char;
+            $depth += ($char === "(" || $char === "[") - ($char === ")" || $char === "]");
+
+            if ($depth < 0) {
+                return [];
+            }
+            if ($depth === 0 && $char === "]") {
+                $parts[] = $current;
+                $current = "";
+            }
+        }
+
+        if ($depth !== 0) {
+            return [];
+        }
+        if ($current !== "") {
+            $parts[] = $current;
+        }
+
+        return $parts;
+    }
+
+    private function is_grid_breadth(string $value): bool
+    {
+        return \in_array($value, ["auto", "min-content", "max-content"], true)
+            || preg_match('/^(\d*\.)?\d+fr$/', $value)
+            || $this->compute_length_percentage_positive($value) !== null;
+    }
+
+    /**
+     * Parse `grid-template-areas`.
+     *
+     * @return array|null `[areas, rows, columns]`, where each named area is
+     *                    `[row, column, row span, column span]`.
+     */
+    public function parse_grid_areas(string $value): ?array
+    {
+        if (!preg_match_all('/"([^"]*)"|\'([^\']*)\'/', $value, $strings, PREG_SET_ORDER)) {
+            return null;
+        }
+
+        $cells = [];
+        $columns = null;
+
+        foreach ($strings as $row => $string) {
+            $names = preg_split('/\s+/', trim(end($string)), -1, PREG_SPLIT_NO_EMPTY);
+            $columns = $columns ?? \count($names);
+
+            if (!$names || \count($names) !== $columns) {
+                return null;
+            }
+
+            foreach ($names as $column => $name) {
+                if ($name[0] !== ".") {
+                    $cells[$name][] = [$row, $column];
+                }
+            }
+        }
+
+        $areas = [];
+
+        foreach ($cells as $name => $positions) {
+            $rows = array_column($positions, 0);
+            $cols = array_column($positions, 1);
+            $row_span = max($rows) - min($rows) + 1;
+            $column_span = max($cols) - min($cols) + 1;
+
+            // Named areas have to be rectangles
+            if (\count($positions) !== $row_span * $column_span) {
+                return null;
+            }
+            $areas[$name] = [min($rows), min($cols), $row_span, $column_span];
+        }
+
+        return [$areas, \count($strings), $columns];
+    }
+
+    protected function _compute_grid_template_columns(string $val)
+    {
+        $lower = strtolower(trim($val));
+
+        if ($lower === "none") {
+            return $lower;
+        }
+
+        // `subgrid` can name its own lines, as `subgrid [a] [b c]`
+        if (preg_match('/^subgrid((?:\s*\[[^\[\]]*\])*)\s*$/i', trim($val), $match)) {
+            return rtrim("subgrid " . trim(preg_replace('/\s+/', " ", $match[1])));
+        }
+
+        return $this->parse_grid_tracks($val) ? trim($val) : null;
+    }
+
+    protected function _compute_grid_template_rows(string $val)
+    {
+        return $this->_compute_grid_template_columns($val);
+    }
+
+    protected function _compute_grid_auto_flow(string $val)
+    {
+        $direction = null;
+        $dense = false;
+
+        foreach (preg_split('/\s+/', strtolower(trim($val))) as $part) {
+            if (($part === "row" || $part === "column") && $direction === null) {
+                $direction = $part;
+            } elseif ($part === "dense" && !$dense) {
+                $dense = true;
+            } else {
+                return null;
+            }
+        }
+
+        return ($direction ?? "row") . ($dense ? " dense" : "");
+    }
+
+    /**
+     * `grid-template`: `none`, `<rows> / <columns>`, or rows of area strings,
+     * each followed by an optional size, and an optional `/ <columns>`.
+     */
+    protected function _set_grid_template(string $value): array
+    {
+        if (strtolower(trim($value)) === "none") {
+            return ["grid_template_rows" => "none", "grid_template_columns" => "none", "grid_template_areas" => "none"];
+        }
+
+        // Area names can't contain a slash
+        $sides = explode("/", $value);
+        if (\count($sides) > 2) {
+            return [];
+        }
+        $rows = trim($sides[0]);
+        $columns = trim($sides[1] ?? "");
+
+        if (!preg_match('/["\']/', $rows)) {
+            if ($columns === "" || $this->_compute_grid_template_rows($rows) === null
+                || $this->_compute_grid_template_columns($columns) === null
+            ) {
+                return [];
+            }
+            return ["grid_template_rows" => $rows, "grid_template_columns" => $columns, "grid_template_areas" => "none"];
+        }
+
+        preg_match_all('/\[[^\]]*\]|"[^"]*"|\'[^\']*\'|[^\s"\'\[(]+(?:\((?:[^()]|\([^()]*\))*\))?/', $rows, $match);
+        $strings = [];
+        $tracks = [];
+        $sized = true;
+
+        foreach ($match[0] as $token) {
+            if ($token[0] === '"' || $token[0] === "'") {
+                $strings[] = $token;
+                $tracks[] = "auto";
+                $sized = false;
+            } elseif ($token[0] === "[") {
+                $tracks[] = $token;
+                $sized = true;
+            } elseif (!$sized) {
+                $tracks[\count($tracks) - 1] = $token;
+                $sized = true;
+            } else {
+                return [];
+            }
+        }
+
+        $props = [
+            "grid_template_rows" => implode(" ", $tracks),
+            "grid_template_columns" => $columns === "" ? "none" : $columns,
+            "grid_template_areas" => implode(" ", $strings)
+        ];
+
+        if ($this->_compute_grid_template_rows($props["grid_template_rows"]) === null
+            || $this->_compute_grid_template_columns($props["grid_template_columns"]) === null
+            || $this->_compute_grid_template_areas($props["grid_template_areas"]) === null
+        ) {
+            return [];
+        }
+
+        return $props;
+    }
+
+    /**
+     * `grid`: a `grid-template` value, or `<rows> / auto-flow [dense] <size>?`
+     * and `auto-flow [dense] <size>? / <columns>`.
+     */
+    protected function _set_grid(string $value): array
+    {
+        $sides = explode("/", $value);
+
+        foreach ($sides as $i => $side) {
+            if (!preg_match('/(^|\s)auto-flow(\s|$)/i', $side)) {
+                continue;
+            }
+            if (\count($sides) !== 2) {
+                return [];
+            }
+
+            $dense = (bool) preg_match('/(^|\s)dense(\s|$)/i', $side);
+            $size = trim(preg_replace('/(^|\s)(auto-flow|dense)(?=\s|$)/i', " ", $side));
+            $template = trim($sides[1 - $i]);
+
+            if (($size !== "" && $this->_compute_grid_auto_rows($size) === null)
+                || $this->_compute_grid_template_rows($template) === null
+            ) {
+                return [];
+            }
+
+            return [
+                "grid_template_rows" => $i === 0 ? "none" : $template,
+                "grid_template_columns" => $i === 0 ? $template : "none",
+                "grid_template_areas" => "none",
+                "grid_auto_rows" => $i === 0 && $size !== "" ? $size : "auto",
+                "grid_auto_columns" => $i === 1 && $size !== "" ? $size : "auto",
+                "grid_auto_flow" => ($i === 0 ? "row" : "column") . ($dense ? " dense" : "")
+            ];
+        }
+
+        $props = $this->_set_grid_template($value);
+
+        return $props ? $props + ["grid_auto_rows" => "auto", "grid_auto_columns" => "auto", "grid_auto_flow" => "row"] : [];
+    }
+
+    protected function _compute_grid_auto_columns(string $val)
+    {
+        $parsed = $this->parse_grid_tracks($val);
+
+        return $parsed && $parsed[1] === null ? strtolower($val) : null;
+    }
+
+    protected function _compute_grid_auto_rows(string $val)
+    {
+        return $this->_compute_grid_auto_columns($val);
+    }
+
+    protected function _compute_grid_template_areas(string $val)
+    {
+        if (strtolower($val) === "none") {
+            return "none";
+        }
+
+        return $this->parse_grid_areas($val) ? $val : null;
+    }
+
+    /**
+     * A grid line: `auto`, a line number, `span <n>`, or an area name.
+     */
+    protected function _compute_grid_column_start(string $val)
+    {
+        if (strtolower($val) === "auto") {
+            return "auto";
+        }
+
+        if (preg_match('/^[+-]?\d+$/', $val)) {
+            return (int) $val !== 0 ? (int) $val : null;
+        }
+
+        // `span` with a count, a line name or both, in any order, as
+        // `span <n>` or `span <n> <name>`
+        $tokens = preg_split('/\s+/', trim($val));
+        if (count($tokens) <= 3 && in_array("span", array_map("strtolower", $tokens), true)) {
+            $n = null;
+            $name = null;
+            $keywords = 0;
+            foreach ($tokens as $token) {
+                if (strtolower($token) === "span") {
+                    $keywords++;
+                } elseif (preg_match('/^[+-]?\d+$/', $token) && $n === null) {
+                    $n = (int) $token;
+                } elseif (preg_match('/^' . self::CSS_IDENTIFIER . '$/', $token) && $name === null
+                    && strtolower($token) !== "auto"
+                ) {
+                    $name = $token;
+                } else {
+                    return null;
+                }
+            }
+            $n = $n ?? 1;
+            return $keywords === 1 && $n > 0 ? rtrim("span " . min($n, 1000) . " $name") : null;
+        }
+
+        // The n-th line with a name, as `<name> <n>`
+        $ident = self::CSS_IDENTIFIER;
+        if (preg_match("/^($ident)\s+([+-]?\d+)$|^([+-]?\d+)\s+($ident)$/", $val, $match)) {
+            $name = $match[1] !== "" ? $match[1] : $match[4];
+            $n = (int) ($match[1] !== "" ? $match[2] : $match[3]);
+            return $n !== 0 && strtolower($name) !== "span" ? "$name $n" : null;
+        }
+
+        return preg_match('/^' . self::CSS_IDENTIFIER . '$/', $val) && strtolower($val) !== "span" ? $val : null;
+    }
+
+    protected function _compute_grid_column_end(string $val)
+    {
+        return $this->_compute_grid_column_start($val);
+    }
+
+    protected function _compute_grid_row_start(string $val)
+    {
+        return $this->_compute_grid_column_start($val);
+    }
+
+    protected function _compute_grid_row_end(string $val)
+    {
+        return $this->_compute_grid_column_start($val);
+    }
+
+    protected function _compute_justify_items(string $val)
+    {
+        return $this->_compute_align_items($val);
+    }
+
+    protected function _compute_justify_self(string $val)
+    {
+        return $this->_compute_align_self($val);
+    }
+
+    /**
+     * Split a placement shorthand into its grid lines.
+     *
+     * @return string[]|null
+     */
+    private function split_grid_lines(string $value, int $max): ?array
+    {
+        $lines = array_map("trim", explode("/", $value));
+
+        if (\count($lines) > $max) {
+            return null;
+        }
+
+        foreach ($lines as $line) {
+            if ($this->_compute_grid_column_start($line) === null) {
+                return null;
+            }
+        }
+
+        return $lines;
+    }
+
+    /**
+     * An omitted line copies an area name, and is `auto` otherwise.
+     */
+    private function omitted_grid_line(string $line): string
+    {
+        $computed = $this->_compute_grid_column_start($line);
+
+        return \is_string($computed) && preg_match('/^' . self::CSS_IDENTIFIER . '$/', $computed)
+            && $computed !== "auto"
+            ? $line
+            : "auto";
+    }
+
+    protected function _set_grid_column(string $value): array
+    {
+        $lines = $this->split_grid_lines($value, 2);
+
+        return $lines === null ? [] : [
+            "grid_column_start" => $lines[0],
+            "grid_column_end" => $lines[1] ?? $this->omitted_grid_line($lines[0])
+        ];
+    }
+
+    protected function _set_grid_row(string $value): array
+    {
+        $lines = $this->split_grid_lines($value, 2);
+
+        return $lines === null ? [] : [
+            "grid_row_start" => $lines[0],
+            "grid_row_end" => $lines[1] ?? $this->omitted_grid_line($lines[0])
+        ];
+    }
+
+    protected function _set_grid_area(string $value): array
+    {
+        $lines = $this->split_grid_lines($value, 4);
+
+        if ($lines === null) {
+            return [];
+        }
+
+        $column_start = $lines[1] ?? $this->omitted_grid_line($lines[0]);
+
+        return [
+            "grid_row_start" => $lines[0],
+            "grid_column_start" => $column_start,
+            "grid_row_end" => $lines[2] ?? $this->omitted_grid_line($lines[0]),
+            "grid_column_end" => $lines[3] ?? $this->omitted_grid_line($column_start)
+        ];
     }
 
     /**

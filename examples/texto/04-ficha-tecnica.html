@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<style>
+    body { font: 9.5pt "DejaVu Sans"; color: #223; }
+    header { display: flex; justify-content: space-between; align-items: flex-end; border-bottom: 2pt solid #2d3a4a; padding-bottom: 4pt; }
+    header h1 { margin: 0; font-size: 17pt; }
+    header span { color: #889; }
+
+    /* Ficha en grid: especificación y valor; los valores con subíndice o
+       superíndice quedan alineados por la línea base del texto */
+    .ficha { display: grid; grid-template-columns: 1fr 1fr; gap: 0 18pt; margin-top: 10pt; }
+    .grupo h2 { font-size: 10.5pt; color: #2d3a4a; margin: 10pt 0 4pt; border-bottom: 1pt solid #dde; }
+    .fila { display: flex; justify-content: space-between; align-items: baseline; padding: 3pt 0; border-bottom: 1pt dotted #dde; }
+    .fila span:first-child { color: #556; }
+    .fila span:last-child { font-weight: bold; }
+
+    /* Indicadores de eficiencia con vertical-align en vez de etiquetas */
+    .indicadores { display: flex; gap: 10pt; margin-top: 14pt; }
+    .indicador { flex: 1; text-align: center; background: #f4f6ff; border-radius: 4pt; padding: 8pt; }
+    .indicador b { display: block; font-size: 16pt; color: #2d3a4a; white-space: nowrap; }
+    .indicador .abajo { vertical-align: sub; font-size: 60%; }
+    .indicador .arriba { vertical-align: super; font-size: 60%; }
+    .indicador small { color: #667; }
+    .pie { margin-top: 16pt; color: #889; font-size: 7.5pt; }
+</style>
+</head>
+<body>
+<header><h1>Ficha técnica: bomba de calor BC-12</h1><span>Revisión 3 · diciembre de 2026</span></header>
+
+<div class="ficha">
+    <div class="grupo">
+        <h2>Rendimiento</h2>
+        <div class="fila"><span>Potencia térmica (P<sub>th</sub>)</span><span>12,0 kW</span></div>
+        <div class="fila"><span>Potencia eléctrica (P<sub>el</sub>)</span><span>2,9 kW</span></div>
+        <div class="fila"><span>Coeficiente (COP<sub>A7/W35</sub>)</span><span>4,14</span></div>
+        <div class="fila"><span>Caudal de aire</span><span>4 200 m<sup>3</sup>/h</span></div>
+        <div class="fila"><span>Superficie de intercambio</span><span>18,5 m<sup>2</sup></span></div>
+    </div>
+    <div class="grupo">
+        <h2>Refrigerante y emisiones</h2>
+        <div class="fila"><span>Refrigerante</span><span>R-290 (C<sub>3</sub>H<sub>8</sub>)</span></div>
+        <div class="fila"><span>Carga</span><span>1,1 kg</span></div>
+        <div class="fila"><span>Potencial de calentamiento (GWP<sub>100</sub>)</span><span>3</span></div>
+        <div class="fila"><span>Emisiones evitadas</span><span>2,4 t CO<sub>2</sub>-eq/año</span></div>
+        <div class="fila"><span>Ruido (L<sub>WA</sub>)</span><span>54 dB(A)</span></div>
+    </div>
+</div>
+
+<div class="indicadores">
+    <div class="indicador"><b>η<span class="abajo">s</span> = 178 %</b><small>eficiencia estacional</small></div>
+    <div class="indicador"><b>T<span class="abajo">máx</span> 70 °C</b><small>temperatura de impulsión</small></div>
+    <div class="indicador"><b>10<span class="arriba">5</span> h</b><small>vida útil del compresor</small></div>
+    <div class="indicador"><b>A<span class="arriba">+++</span></b><small>clase energética</small></div>
+</div>
+
+<p class="pie">En los indicadores, los índices usan <code>vertical-align: sub</code> y
+<code>vertical-align: super</code> en vez de las etiquetas <code>&lt;sub&gt;</code> y
+<code>&lt;sup&gt;</code>. Producto y datos ficticios, solo para el ejemplo.</p>
+</body>
+</html>

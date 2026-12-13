@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<style>
+    body { font: 10pt Helvetica; color: #223; }
+    h1 { font-size: 18pt; margin: 0 0 10pt; }
+    /* Catálogo: tarjetas que se reparten la fila y saltan de línea */
+    .catalogo { display: flex; flex-wrap: wrap; gap: 12pt; }
+    .tarjeta {
+        flex: 1 1 150pt;
+        display: flex; flex-direction: column;
+        border: 1pt solid #ccd; border-radius: 4pt; padding: 10pt;
+    }
+    .tarjeta h2 { font-size: 12pt; margin: 0 0 4pt; }
+    .tarjeta p { margin: 0 0 8pt; color: #556; }
+    .precio { display: flex; justify-content: space-between; align-items: center; border-top: 1pt solid #eef; padding-top: 6pt; }
+    .precio b { font-size: 14pt; color: #2a5; }
+    .etiqueta { background: #335; color: #fff; padding: 2pt 6pt; border-radius: 8pt; font-size: 8pt; }
+</style>
+</head>
+<body>
+<h1>Catálogo de productos</h1>
+<div class="catalogo">
+    <div class="tarjeta"><h2>Plan Básico</h2><p>Ideal para empezar. Incluye soporte por correo.</p><div class="precio"><b>$ 49.000</b><span class="etiqueta">Mensual</span></div></div>
+    <div class="tarjeta"><h2>Plan Pro</h2><p>Para equipos pequeños con reportes avanzados y usuarios ilimitados.</p><div class="precio"><b>$ 99.000</b><span class="etiqueta">Mensual</span></div></div>
+    <div class="tarjeta"><h2>Plan Empresa</h2><p>Soporte 24/7, SLA y despliegue dedicado.</p><div class="precio"><b>$ 299.000</b><span class="etiqueta">Mensual</span></div></div>
+    <div class="tarjeta"><h2>Consultoría</h2><p>Horas de acompañamiento técnico.</p><div class="precio"><b>$ 120.000</b><span class="etiqueta">Hora</span></div></div>
+    <div class="tarjeta"><h2>Capacitación</h2><p>Taller presencial o virtual para su equipo.</p><div class="precio"><b>$ 800.000</b><span class="etiqueta">Sesión</span></div></div>
+</div>
+</body>
+</html>

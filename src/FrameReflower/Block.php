@@ -156,7 +156,7 @@ class Block extends AbstractFrameReflower
                     }
                 }
             }
-        } elseif ($style->float !== "none" || $style->display === "inline-block") {
+        } elseif ($style->float !== "none" || $style->display === "inline-block" || \in_array($style->display, ["inline-flex", "inline-grid"], true)) {
             // Shrink-to-fit width for float and inline block
             // https://www.w3.org/TR/CSS21/visudet.html#float-width
             // https://www.w3.org/TR/CSS21/visudet.html#inlineblock-width
@@ -297,7 +297,7 @@ class Block extends AbstractFrameReflower
         $content_height = $this->_calculate_content_height();
         $cb = $frame->get_containing_block();
 
-        $height = $style->length_in_pt($style->height, $cb["h"]);
+        $height = $this->resolve_height($cb["h"]);
         $margin_top = $style->length_in_pt($style->margin_top, $cb["w"]);
         $margin_bottom = $style->length_in_pt($style->margin_bottom, $cb["w"]);
 
@@ -848,34 +848,12 @@ class Block extends AbstractFrameReflower
 
         $cb_y = $y + $top;
 
-        $height = $style->length_in_pt($style->height, $cb["h"]);
+        $height = $this->resolve_height($cb["h"]);
         if ($height === "auto") {
             $height = ($cb["h"] + $cb["y"]) - $bottom - $cb_y;
         }
 
-        // Set the y position of the first line in this block
-        $line_box = $this->_frame->get_current_line_box();
-        $line_box->y = $cb_y;
-        $line_box->get_float_offsets();
-
-        // Set the containing blocks and reflow each child
-        foreach ($this->_frame->get_children() as $child) {
-            $child->set_containing_block($cb_x, $cb_y, $width, $height);
-            $this->process_clear($child);
-            $child->reflow($this->_frame);
-
-            // Check for a page break before the child
-            $page->check_page_break($child);
-
-            // Don't add the child to the line if a page break has occurred
-            // before it (possibly via a descendant), in which case it has been
-            // reset, including its position
-            if ($page->is_full() && $child->get_position("x") === null) {
-                break;
-            }
-
-            $this->process_float($child, $cb_x, $width);
-        }
+        $this->_reflow_children($cb_x, $cb_y, $width, $height);
 
         // Stop reflow if a page break has occurred before the frame, in which
         // case it has been reset, including its position
@@ -915,6 +893,70 @@ class Block extends AbstractFrameReflower
             if ($this->_frame->is_block_level()) {
                 $block->add_line();
             }
+        }
+    }
+
+    /**
+     * The height of the frame, or `auto`. Inside a flex or grid item whose
+     * height is not known yet, a percentage height is `auto`, and the item is
+     * laid out again once its height is known.
+     *
+     * @return float|string
+     */
+    protected function resolve_height(float $cb_h)
+    {
+        $frame = $this->_frame;
+        $style = $frame->get_style();
+        $parent = $frame->get_parent();
+        $indefinite = $parent instanceof AbstractFrameDecorator && $parent->indefinite_height && $frame->is_in_flow();
+        $height = $indefinite && Helpers::is_percent($style->height)
+            ? "auto"
+            : $style->length_in_pt($style->height, $cb_h);
+
+        if ($indefinite && $height === "auto" && Helpers::is_percent($style->height)) {
+            // Up to the item, which is the outermost frame of unknown height
+            for ($p = $parent; $p instanceof AbstractFrameDecorator && $p->indefinite_height; $p = $p->get_parent()) {
+                $p->percent_children = true;
+            }
+        }
+
+        // The items themselves are set by their container
+        if (!($parent && $parent->get_reflower() instanceof Flex)) {
+            $frame->indefinite_height = $indefinite && $height === "auto";
+        }
+
+        return $height;
+    }
+
+    /**
+     * Lay out the children within the given content box.
+     */
+    protected function _reflow_children(float $cb_x, float $cb_y, float $width, float $height): void
+    {
+        $page = $this->_frame->get_root();
+
+        // Set the y position of the first line in this block
+        $line_box = $this->_frame->get_current_line_box();
+        $line_box->y = $cb_y;
+        $line_box->get_float_offsets();
+
+        // Set the containing blocks and reflow each child
+        foreach ($this->_frame->get_children() as $child) {
+            $child->set_containing_block($cb_x, $cb_y, $width, $height);
+            $this->process_clear($child);
+            $child->reflow($this->_frame);
+
+            // Check for a page break before the child
+            $page->check_page_break($child);
+
+            // Don't add the child to the line if a page break has occurred
+            // before it (possibly via a descendant), in which case it has been
+            // reset, including its position
+            if ($page->is_full() && $child->get_position("x") === null) {
+                break;
+            }
+
+            $this->process_float($child, $cb_x, $width);
         }
     }
 

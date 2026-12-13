@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<style>
+    body { font: 10pt Helvetica; color: #223; }
+    h2 { font-size: 13pt; margin: 18pt 0 4pt; }
+    .nota { color: #667; margin: 0 0 8pt; }
+    code { color: #a33; }
+
+    /* Horario: cada día empieza en una línea [dia]; las clases ocupan
+       "hasta el siguiente día" con span dia, sin contar columnas */
+    .horario {
+        display: grid;
+        grid-template-columns: 60pt repeat(5, [dia] 1fr 1fr);
+        grid-auto-rows: minmax(28pt, auto);
+        gap: 3pt;
+    }
+    .horario > div { padding: 3pt 5pt; border-radius: 3pt; }
+    .cabecera { background: #2d3a4a; color: #fff; font-weight: bold; text-align: center; }
+    .hora { color: #889; text-align: right; grid-column: 1; }
+    .clase { background: #e6ecff; border-left: 3pt solid #4a6fd1; }
+    .larga { background: #fff1d6; border-left: 3pt solid #d9902a; }
+
+    /* Factura: la subgrid pone nombres propios a las columnas que hereda */
+    .tabla {
+        display: grid;
+        grid-template-columns: 30pt 1fr 60pt 80pt;
+        border: 1pt solid #dde;
+    }
+    .fila {
+        grid-column: 1 / -1;
+        display: grid;
+        grid-template-columns: subgrid [num] [desc] [cant] [importe] [fin];
+        border-bottom: 1pt solid #eef;
+        padding: 4pt 0;
+    }
+    .fila > div { padding: 0 6pt; }
+    .titulos { background: #2d3a4a; color: #fff; font-weight: bold; }
+    .cant, .importe { text-align: right; }
+    /* Ocupa desde la descripción hasta el final usando los nombres de la subgrid */
+    .nota-linea { grid-column: desc / fin; color: #889; font-style: italic; }
+</style>
+</head>
+<body>
+
+<h2>Horario con <code>span dia</code></h2>
+<p class="nota">Cada día ocupa dos columnas que empiezan en la línea <code>[dia]</code>.
+<code>grid-column: 7 / span dia</code> (Química) empieza a mitad del miércoles y llega hasta el siguiente día y
+<code>span dia 2</code> abarca dos días, sin contar columnas a mano.</p>
+<div class="horario">
+    <div></div>
+    <!-- Sin una línea de inicio, "span dia" sería "span 1": cada día dice dónde empieza -->
+    <div class="cabecera" style="grid-column: dia 1 / span dia">Lunes</div>
+    <div class="cabecera" style="grid-column: dia 2 / span dia">Martes</div>
+    <div class="cabecera" style="grid-column: dia 3 / span dia">Miércoles</div>
+    <div class="cabecera" style="grid-column: dia 4 / span dia">Jueves</div>
+    <div class="cabecera" style="grid-column: dia 5 / span dia">Viernes</div>
+
+    <div class="hora">08:00</div>
+    <div class="clase" style="grid-column: dia 1 / span dia">Matemáticas</div>
+    <div class="clase" style="grid-column: dia 2 / span 1">Física</div>
+    <div class="clase" style="grid-column: 7 / span dia">Química</div>
+    <div class="larga" style="grid-column: dia 4 / span dia 2">Salida de campo (jueves y viernes)</div>
+
+    <div class="hora">10:00</div>
+    <div class="larga" style="grid-column: dia 1 / span dia 3">Semana de proyectos (lunes a miércoles)</div>
+    <div class="clase" style="grid-column: dia 5 / span dia">Inglés</div>
+</div>
+
+<h2>Subgrid con nombres propios</h2>
+<p class="nota">Las filas toman las columnas de la tabla con
+<code>subgrid [num] [desc] [cant] [importe] [fin]</code>, y sus celdas se
+colocan con esos nombres, por ejemplo <code>grid-column: desc / fin</code>.</p>
+<div class="tabla">
+    <div class="fila titulos"><div>#</div><div>Descripción</div><div class="cant">Cant.</div><div class="importe">Importe</div></div>
+    <div class="fila"><div>1</div><div>Diseño de logotipo</div><div class="cant">1</div><div class="importe">US$ 450,00</div></div>
+    <div class="fila"><div>2</div><div>Tarjetas de presentación</div><div class="cant">500</div><div class="importe">US$ 85,00</div>
+        <div class="nota-linea">Papel de 350 g con acabado mate.</div></div>
+    <div class="fila"><div>3</div><div>Hosting anual</div><div class="cant">1</div><div class="importe">US$ 120,00</div></div>
+</div>
+
+</body>
+</html>

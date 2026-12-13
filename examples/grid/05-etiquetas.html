@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<style>
+    @page { margin: 20pt; }
+    body { margin: 0; font: 9pt Helvetica; color: #111; }
+    /* Hoja de etiquetas de envío: 2 columnas x N filas de alto fijo, salta de página entre filas */
+    .hoja { display: grid; grid-template-columns: repeat(2, 1fr); grid-auto-rows: 130pt; gap: 10pt; }
+    /* La etiqueta se estira al alto de la fila y su columna flex reparte ese alto: la guía queda abajo */
+    .etiqueta { border: 1pt dashed #888; padding: 8pt; display: flex; flex-direction: column; }
+    .remite { color: #666; font-size: 7.5pt; border-bottom: 1pt solid #ddd; padding-bottom: 3pt; }
+    .cuerpo { flex: 1; display: flex; justify-content: space-between; padding-top: 6pt; }
+    .destino { font-size: 11pt; }
+    .peso { font-weight: bold; }
+    .guia { display: flex; justify-content: space-between; font-family: Courier; font-size: 12pt; }
+</style>
+</head>
+<body>
+<div class="hoja">
+    <div class="etiqueta"><div class="remite">Remite: Bodega Central · Cra 50 #10-20, Medellín</div><div class="cuerpo"><div class="destino"><b>Juan Gómez</b><br>Calle 80 #45-12<br>Bogotá D.C.</div><div class="peso">2,5 kg</div></div><div class="guia"><span>GUIA 000123451</span><span>1/1</span></div></div>
+    <div class="etiqueta"><div class="remite">Remite: Bodega Central · Cra 50 #10-20, Medellín</div><div class="cuerpo"><div class="destino"><b>María López</b><br>Av. 6N #23-50<br>Cali</div><div class="peso">1,0 kg</div></div><div class="guia"><span>GUIA 000123452</span><span>1/2</span></div></div>
+    <div class="etiqueta"><div class="remite">Remite: Bodega Central · Cra 50 #10-20, Medellín</div><div class="cuerpo"><div class="destino"><b>María López</b><br>Av. 6N #23-50<br>Cali</div><div class="peso">3,2 kg</div></div><div class="guia"><span>GUIA 000123452</span><span>2/2</span></div></div>
+    <div class="etiqueta"><div class="remite">Remite: Bodega Central · Cra 50 #10-20, Medellín</div><div class="cuerpo"><div class="destino"><b>Pedro Ruiz</b><br>Cl. 72 #54-30<br>Barranquilla</div><div class="peso">0,8 kg</div></div><div class="guia"><span>GUIA 000123453</span><span>1/1</span></div></div>
+    <div class="etiqueta"><div class="remite">Remite: Bodega Central · Cra 50 #10-20, Medellín</div><div class="cuerpo"><div class="destino"><b>Laura Díaz</b><br>Cra 27 #36-14<br>Bucaramanga</div><div class="peso">4,0 kg</div></div><div class="guia"><span>GUIA 000123454</span><span>1/1</span></div></div>
+    <div class="etiqueta"><div class="remite">Remite: Bodega Central · Cra 50 #10-20, Medellín</div><div class="cuerpo"><div class="destino"><b>Carlos Mejía</b><br>Cl. 19 #8-40<br>Pereira</div><div class="peso">1,7 kg</div></div><div class="guia"><span>GUIA 000123455</span><span>1/1</span></div></div>
+    <div class="etiqueta"><div class="remite">Remite: Bodega Central · Cra 50 #10-20, Medellín</div><div class="cuerpo"><div class="destino"><b>Sofía Ramírez</b><br>Av. Santander #65-15<br>Manizales</div><div class="peso">2,0 kg</div></div><div class="guia"><span>GUIA 000123456</span><span>1/1</span></div></div>
+    <div class="etiqueta"><div class="remite">Remite: Bodega Central · Cra 50 #10-20, Medellín</div><div class="cuerpo"><div class="destino"><b>Andrés Torres</b><br>Cl. 10 #5-51<br>Cartagena</div><div class="peso">5,5 kg</div></div><div class="guia"><span>GUIA 000123457</span><span>1/1</span></div></div>
+    <div class="etiqueta"><div class="remite">Remite: Bodega Central · Cra 50 #10-20, Medellín</div><div class="cuerpo"><div class="destino"><b>Valentina Cruz</b><br>Cra 3 #14-28<br>Santa Marta</div><div class="peso">0,5 kg</div></div><div class="guia"><span>GUIA 000123458</span><span>1/1</span></div></div>
+    <div class="etiqueta"><div class="remite">Remite: Bodega Central · Cra 50 #10-20, Medellín</div><div class="cuerpo"><div class="destino"><b>Felipe Rojas</b><br>Cl. 12 #4-31<br>Pasto</div><div class="peso">3,0 kg</div></div><div class="guia"><span>GUIA 000123459</span><span>1/1</span></div></div>
+    <div class="etiqueta"><div class="remite">Remite: Bodega Central · Cra 50 #10-20, Medellín</div><div class="cuerpo"><div class="destino"><b>Camila Herrera</b><br>Av. 1 #10-60<br>Cúcuta</div><div class="peso">1,2 kg</div></div><div class="guia"><span>GUIA 000123460</span><span>1/1</span></div></div>
+    <div class="etiqueta"><div class="remite">Remite: Bodega Central · Cra 50 #10-20, Medellín</div><div class="cuerpo"><div class="destino"><b>Jorge Castro</b><br>Cl. 21 #3-08<br>Neiva</div><div class="peso">2,8 kg</div></div><div class="guia"><span>GUIA 000123461</span><span>1/1</span></div></div>
+</div>
+</body>
+</html>

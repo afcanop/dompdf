@@ -113,6 +113,69 @@ abstract class AbstractFrameDecorator extends Frame
     public $is_split_off = false;
 
     /**
+     * On a flex or grid container, the direction in which it can be split across
+     * pages, or `null` if it can't be.
+     *
+     * @var string|null
+     */
+    public $item_split = null;
+
+    /**
+     * Whether this item is the first one of a flex line or of a group of grid
+     * rows, where a page break can occur.
+     *
+     * @var bool
+     */
+    public $can_break_before = false;
+
+    /**
+     * Placement of this grid item, kept for the following pages.
+     *
+     * @var array|null
+     */
+    public $grid_area = null;
+
+    /**
+     * Position of this flex or grid item among the items of its container
+     * when first laid out, before any reordering of the tree.
+     *
+     * @var int|null
+     */
+    public $flex_index = null;
+
+    /**
+     * Whether the items of this reversed flex column are in reversed order in
+     * the tree.
+     *
+     * @var bool
+     */
+    public $items_reversed = false;
+
+    /**
+     * Whether this flex or grid item is laid out before its height is known,
+     * so that percentage heights of its children are `auto`.
+     *
+     * @var bool
+     */
+    public $indefinite_height = false;
+
+    /**
+     * Whether a child of this item has a percentage height, which needs a new
+     * layout once the height of the item is known.
+     *
+     * @var bool
+     */
+    public $percent_children = false;
+
+    /**
+     * The counters of the ancestors of this flex or grid item before it and
+     * its contents counted, as `[frame, counters]` pairs, for a second layout.
+     *
+     * @var array[]|null
+     */
+    public $counters_before = null;
+
+    /**
      * Class constructor
      *
      * @param Frame $frame   The decoration target

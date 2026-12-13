@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<style>
+    body { font: 10pt Helvetica; color: #223; }
+    code { color: #a33; }
+    /* Artículo de revista: líneas con nombre para texto centrado y bloques a lo ancho */
+    .articulo {
+        display: grid;
+        grid-template-columns: [completo-start] 1fr [texto-start] 3fr [texto-end] 1fr [completo-end];
+        row-gap: 8pt;
+    }
+    .articulo > * { grid-column: texto; }
+    .articulo .ancho { grid-column: completo; }
+    .articulo .derecha { grid-column: texto-end / completo-end; }
+    h1 { font-size: 20pt; margin: 0; }
+    .banner { background: #2d3a4a; color: #fff; padding: 14pt; text-align: center; font-size: 13pt; }
+    .cita { border-left: 3pt solid #a33; padding-left: 8pt; font-style: italic; color: #555; }
+    p { margin: 0; text-align: justify; }
+
+    /* grid-template: áreas y tamaños en una sola declaración */
+    .ficha {
+        display: grid;
+        grid-template:
+            "foto  nombre" 24pt
+            "foto  datos " auto
+            "notas notas " auto / 90pt 1fr;
+        gap: 4pt 10pt; border: 1pt solid #ccd; padding: 8pt; margin-top: 16pt;
+    }
+    .foto { grid-area: foto; background: #dde4ff; text-align: center; padding-top: 24pt; color: #557; }
+    .nombre { grid-area: nombre; font-size: 14pt; font-weight: bold; }
+    .datos { grid-area: datos; }
+    .notas { grid-area: notas; border-top: 1pt solid #ddd; padding-top: 4pt; color: #667; }
+</style>
+</head>
+<body>
+
+<div class="articulo">
+    <h1>Logística de última milla</h1>
+    <p>Este artículo usa <code>grid-template-columns</code> con líneas con nombre: <code>[completo-start] … [texto-start] … [texto-end] … [completo-end]</code>.
+    Cada hijo se ubica con <code>grid-column: texto</code>, que equivale a <code>texto-start / texto-end</code>.</p>
+    <div class="banner ancho">Banner a todo el ancho con <code style="color:#fc9">grid-column: completo</code></div>
+    <p>Las entregas urbanas representan la parte más costosa de la cadena. Optimizar rutas, agrupar pedidos y ofrecer puntos de recogida
+    reduce costos y emisiones. La columna central mantiene una longitud de línea cómoda para la lectura.</p>
+    <div class="cita derecha">"La línea texto-end marca el inicio de esta nota al margen."</div>
+    <p>Un segundo párrafo continúa en la columna de texto, mientras la cita ocupa la columna derecha entre <code>texto-end</code> y <code>completo-end</code>.</p>
+</div>
+
+<div class="ficha">
+    <div class="foto">FOTO</div>
+    <div class="nombre">Ana Pérez</div>
+    <div class="datos">Cédula 1.234.567<br>Conductora · Licencia C2<br>Ruta Medellín - Bogotá</div>
+    <div class="notas">Ficha armada con el atajo <code>grid-template</code>: filas de áreas con su alto y <code>/ 90pt 1fr</code> para las columnas.</div>
+</div>
+
+</body>
+</html>

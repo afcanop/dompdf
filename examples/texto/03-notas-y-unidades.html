@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<style>
+    @page { margin: 40pt 50pt; }
+    body { font: 10.5pt "DejaVu Serif"; color: #223; line-height: 1.5; }
+    h1 { font: bold 18pt "DejaVu Sans"; margin: 0 0 8pt; }
+    p { text-align: justify; margin: 0 0 8pt; }
+    /* Llamadas a nota: enlazan con la nota al pie */
+    sup.llamada { color: #a33; font-weight: bold; }
+    sup.llamada a { color: inherit; text-decoration: none; }
+
+    /* Datos clave en tarjetas: superíndices de unidades */
+    .datos { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8pt; margin: 12pt 0; font-family: "DejaVu Sans"; }
+    .dato { border-top: 3pt solid #2d3a4a; background: #f4f6ff; padding: 6pt; }
+    .dato b { display: block; font-size: 15pt; }
+    .dato span { color: #667; font-size: 8pt; }
+
+    /* Notas al pie al final, con el número en superíndice */
+    .notas { border-top: 1pt solid #99a; margin-top: 18pt; padding-top: 6pt; font-size: 8.5pt; color: #445; }
+    .notas p { margin: 0 0 3pt; text-align: left; }
+    .notas sup { color: #a33; font-weight: bold; }
+
+    /* Comparación: <sup> cambia el alto de la línea; un span con
+       position: relative sube el texto sin moverla */
+    .comparar { display: flex; gap: 12pt; margin-top: 10pt; font-family: "DejaVu Sans"; font-size: 9pt; }
+    .comparar > div { flex: 1; border: 1pt solid #dde; padding: 6pt; line-height: 1.3; }
+    .comparar b { display: block; margin-bottom: 3pt; }
+    .sube { position: relative; top: -0.4em; font-size: 70%; }
+</style>
+</head>
+<body>
+<h1>Informe de vivienda 2026</h1>
+
+<p>El apartamento tiene un área construida de 85 m<sup>2</sup> y un volumen
+de agua almacenada de 2,5&nbsp;m<sup>3</sup>. Es la 3.<sup>a</sup> unidad del
+1.<sup>er</sup> piso, entregada el 15 de marzo<sup class="llamada"><a href="#n1">1</a></sup>.
+El consumo eléctrico promedio es de 145 kWh/mes, por debajo de la media de la
+ciudad<sup class="llamada"><a href="#n2">2</a></sup>.</p>
+
+<p>Según la norma NSR-10<sup class="llamada"><a href="#n3">3</a></sup>, la
+estructura soporta una carga viva de 1,8 kN/m<sup>2</sup>. La temperatura
+interior se mantuvo entre 18 °C y 24 °C. Con 0,5&nbsp;h<sup>−1</sup> de
+renovación, la ventilación cambia la mitad del aire cada hora.</p>
+
+<div class="datos">
+    <div class="dato"><b>85 m<sup>2</sup></b><span>área construida</span></div>
+    <div class="dato"><b>2,5 m<sup>3</sup></b><span>tanque de agua</span></div>
+    <div class="dato"><b>1,2 t CO<sub>2</sub></b><span>emisiones al año</span></div>
+    <div class="dato"><b>9,8 m/s<sup>2</sup></b><span>gravedad de referencia</span></div>
+</div>
+
+<p>Las marcas citadas son de sus dueños: Hormigón Plus<sup>®</sup> y
+AquaSafe<sup>™</sup>. Los valores de CO<sub>2</sub> se calcularon con el
+factor de emisión de la red<sup class="llamada"><a href="#n2">2</a></sup>.</p>
+
+<div class="comparar">
+    <div><b>Con &lt;sup&gt;</b>Esta línea tiene un exponente x<sup>2</sup>
+    que separa un poco más las líneas de este párrafo de prueba.</div>
+    <div><b>Con position: relative</b>Esta línea tiene un exponente
+    x<span class="sube">2</span> que no cambia el espacio entre las líneas
+    de este párrafo de prueba.</div>
+</div>
+
+<div class="notas">
+    <p id="n1"><sup>1</sup> Acta de entrega n.º 2026-031.</p>
+    <p id="n2"><sup>2</sup> Datos de consumo de la empresa de energía, promedio 2025.</p>
+    <p id="n3"><sup>3</sup> Reglamento Colombiano de Construcción Sismo Resistente.</p>
+</div>
+</body>
+</html>

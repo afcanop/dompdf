@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<style>
+    body { font: 9pt Helvetica; color: #223; }
+    h1 { font-size: 14pt; margin: 0 0 8pt; }
+    .grilla { display: flex; flex-wrap: wrap; gap: 10pt; }
+    .caso { width: 31%; }
+    .caso h2 { font-size: 9pt; margin: 0 0 3pt; font-family: Courier; color: #a33; }
+    /* Contenedor de varias líneas con alto fijo: align-content reparte el espacio sobrante */
+    .f { display: flex; flex-wrap: wrap; height: 110pt; border: 1pt solid #99b; background: #f6f7fb; column-gap: 4pt; }
+    .f div { width: 45%; height: 18pt; background: #8fa3e8; border: 1pt solid #445; }
+    .f div.auto { height: auto; background: #f2b880; }
+</style>
+</head>
+<body>
+<h1><code>align-content</code> en un contenedor flex con <code>flex-wrap: wrap</code></h1>
+<div class="grilla">
+    <div class="caso"><h2>normal / stretch</h2><div class="f"><div class="auto"></div><div></div><div class="auto"></div><div></div></div></div>
+    <div class="caso"><h2>flex-start</h2><div class="f" style="align-content: flex-start"><div></div><div></div><div></div><div></div></div></div>
+    <div class="caso"><h2>center</h2><div class="f" style="align-content: center"><div></div><div></div><div></div><div></div></div></div>
+    <div class="caso"><h2>flex-end</h2><div class="f" style="align-content: flex-end"><div></div><div></div><div></div><div></div></div></div>
+    <div class="caso"><h2>space-between</h2><div class="f" style="align-content: space-between"><div></div><div></div><div></div><div></div><div></div></div></div>
+    <div class="caso"><h2>space-around</h2><div class="f" style="align-content: space-around"><div></div><div></div><div></div><div></div><div></div></div></div>
+    <div class="caso"><h2>space-evenly</h2><div class="f" style="align-content: space-evenly"><div></div><div></div><div></div><div></div><div></div></div></div>
+</div>
+<p>Las cajas naranjas tienen <code>height: auto</code> y se estiran con <code>normal</code>/<code>stretch</code>.</p>
+</body>
+</html>

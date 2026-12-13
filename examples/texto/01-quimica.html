@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<style>
+    /* DejaVu Sans trae flechas y signos que Helvetica no tiene */
+    body { font: 10pt "DejaVu Sans"; color: #223; }
+    h1 { font-size: 18pt; margin: 0 0 2pt; }
+    h2 { font-size: 12pt; margin: 16pt 0 6pt; color: #2d3a4a; }
+    .nota { color: #667; margin: 0 0 6pt; }
+
+    /* Tabla de compuestos en grid: nombre, fórmula, masa molar */
+    .compuestos { display: grid; grid-template-columns: 1fr 110pt 90pt; border: 1pt solid #dde; }
+    .compuestos > div { padding: 4pt 8pt; border-bottom: 1pt solid #eef; }
+    .compuestos .t { background: #2d3a4a; color: #fff; font-weight: bold; }
+    .formula { font-size: 12pt; }
+    .num { text-align: right; }
+
+    /* Reacciones: reactivos, flecha y productos alineados en columnas */
+    .reacciones { display: grid; grid-template-columns: 1fr auto 1fr; gap: 8pt 12pt; align-items: baseline; }
+    .reacciones .izq { text-align: right; font-size: 12pt; }
+    .reacciones .der { font-size: 12pt; }
+    .flecha { color: #a33; font-size: 13pt; }
+    .tipo { grid-column: 1 / -1; color: #889; font-size: 8pt; margin-top: -6pt; text-align: center; }
+
+    /* Iones: subíndice y carga (superíndice) a la vez */
+    .iones { display: flex; flex-wrap: wrap; gap: 8pt; }
+    .ion { flex: 1 1 90pt; border: 1pt solid #dde; border-radius: 4pt; padding: 6pt; text-align: center; }
+    .ion b { display: block; font-size: 15pt; margin-bottom: 2pt; }
+    .ion span { color: #667; font-size: 8pt; }
+</style>
+</head>
+<body>
+<h1>Química: subíndices y cargas</h1>
+<p class="nota">Las fórmulas usan <code>&lt;sub&gt;</code> para el número de átomos y
+<code>&lt;sup&gt;</code> para la carga de los iones.</p>
+
+<h2>Compuestos comunes</h2>
+<div class="compuestos">
+    <div class="t">Compuesto</div><div class="t">Fórmula</div><div class="t num">Masa molar</div>
+    <div>Agua</div><div class="formula">H<sub>2</sub>O</div><div class="num">18,02 g/mol</div>
+    <div>Dióxido de carbono</div><div class="formula">CO<sub>2</sub></div><div class="num">44,01 g/mol</div>
+    <div>Glucosa</div><div class="formula">C<sub>6</sub>H<sub>12</sub>O<sub>6</sub></div><div class="num">180,16 g/mol</div>
+    <div>Ácido sulfúrico</div><div class="formula">H<sub>2</sub>SO<sub>4</sub></div><div class="num">98,08 g/mol</div>
+    <div>Etanol</div><div class="formula">C<sub>2</sub>H<sub>5</sub>OH</div><div class="num">46,07 g/mol</div>
+    <div>Sulfato de aluminio</div><div class="formula">Al<sub>2</sub>(SO<sub>4</sub>)<sub>3</sub></div><div class="num">342,15 g/mol</div>
+</div>
+
+<h2>Reacciones balanceadas</h2>
+<div class="reacciones">
+    <div class="izq">2 H<sub>2</sub> + O<sub>2</sub></div><div class="flecha">→</div><div class="der">2 H<sub>2</sub>O</div>
+    <div class="tipo">Síntesis</div>
+    <div class="izq">CH<sub>4</sub> + 2 O<sub>2</sub></div><div class="flecha">→</div><div class="der">CO<sub>2</sub> + 2 H<sub>2</sub>O</div>
+    <div class="tipo">Combustión del metano</div>
+    <div class="izq">6 CO<sub>2</sub> + 6 H<sub>2</sub>O</div><div class="flecha">→</div><div class="der">C<sub>6</sub>H<sub>12</sub>O<sub>6</sub> + 6 O<sub>2</sub></div>
+    <div class="tipo">Fotosíntesis</div>
+    <div class="izq">N<sub>2</sub> + 3 H<sub>2</sub></div><div class="flecha">⇌</div><div class="der">2 NH<sub>3</sub></div>
+    <div class="tipo">Proceso Haber (equilibrio)</div>
+</div>
+
+<h2>Iones</h2>
+<div class="iones">
+    <div class="ion"><b>SO<sub>4</sub><sup>2−</sup></b><span>sulfato</span></div>
+    <div class="ion"><b>NH<sub>4</sub><sup>+</sup></b><span>amonio</span></div>
+    <div class="ion"><b>PO<sub>4</sub><sup>3−</sup></b><span>fosfato</span></div>
+    <div class="ion"><b>Fe<sup>3+</sup></b><span>hierro (III)</span></div>
+    <div class="ion"><b>HCO<sub>3</sub><sup>−</sup></b><span>bicarbonato</span></div>
+</div>
+</body>
+</html>

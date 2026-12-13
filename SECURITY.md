@@ -1,5 +1,10 @@
 # Security Policy
 
+> **Este es un fork de dompdf.** Los problemas de flexbox, CSS Grid o de los
+> ejemplos de este fork se reportan en
+> <https://github.com/afcanop/dompdf/issues>, no en el proyecto original. El
+> resto aplica al proyecto original.
+
 ## Supported Versions
 
 Because of limited resources and general compatibility 

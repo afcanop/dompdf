@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<style>
+    body { font: 10pt Helvetica; color: #223; }
+    h2 { font-size: 11pt; margin: 14pt 0 6pt; }
+    code { color: #a33; }
+    /* Las tarjetas se estiran al alto de la más alta (align-items: stretch) y
+       cada una reparte ese alto: el cuerpo crece y el botón queda abajo */
+    .planes { display: flex; gap: 10pt; }
+    .plan { flex: 1; display: flex; flex-direction: column; border: 1pt solid #ccd; border-radius: 4pt; padding: 10pt; }
+    .plan h3 { margin: 0 0 6pt; font-size: 13pt; }
+    .plan ul { flex: 1; margin: 0 0 10pt; padding-left: 12pt; color: #556; }
+    .plan .boton { background: #2d3a4a; color: #fff; text-align: center; padding: 6pt; border-radius: 3pt; }
+    .plan.destacado { border: 2pt solid #2a5; }
+    .plan.destacado .boton { background: #2a5; }
+
+    /* Con margin-top: auto el pie se pega al fondo sin que el cuerpo crezca */
+    .noticias { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10pt; }
+    .noticia { display: flex; flex-direction: column; background: #f4f6ff; padding: 8pt; }
+    .noticia b { display: block; margin-bottom: 4pt; }
+    .noticia .fecha { margin-top: auto; padding-top: 8pt; color: #889; font-size: 8pt; border-top: 1pt solid #dde; }
+</style>
+</head>
+<body>
+
+<h2>Columnas flex dentro de una fila flex: el botón siempre queda abajo</h2>
+<div class="planes">
+    <div class="plan"><h3>Básico</h3><ul><li>1 usuario</li><li>Soporte por correo</li></ul><div class="boton">Elegir</div></div>
+    <div class="plan destacado"><h3>Pro</h3><ul><li>10 usuarios</li><li>Reportes avanzados</li><li>Soporte prioritario</li><li>API</li><li>Integraciones</li></ul><div class="boton">Elegir</div></div>
+    <div class="plan"><h3>Empresa</h3><ul><li>Usuarios ilimitados</li><li>SLA</li><li>Despliegue dedicado</li></ul><div class="boton">Contactar</div></div>
+</div>
+
+<h2>Columnas flex dentro de una rejilla, con <code>margin-top: auto</code> en el pie</h2>
+<div class="noticias">
+    <div class="noticia"><b>Nueva bodega en Cali</b>Abrimos un centro de distribución para el suroccidente.<div class="fecha">2 de diciembre</div></div>
+    <div class="noticia"><b>Horario de fin de año</b>Las entregas del 24 y 31 de diciembre se harán hasta el mediodía. Los pedidos posteriores salen el siguiente día hábil.<div class="fecha">5 de diciembre</div></div>
+    <div class="noticia"><b>Rastreo en línea</b>Ya puede consultar sus guías desde el portal.<div class="fecha">9 de diciembre</div></div>
+</div>
+
+</body>
+</html>

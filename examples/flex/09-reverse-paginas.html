@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<style>
+    body { font: 10pt Helvetica; color: #223; }
+    h1 { font-size: 16pt; margin: 0 0 4pt; }
+    p.nota { color: #667; margin: 0 0 10pt; }
+    code { color: #a33; }
+    /* El HTML trae los eventos del más antiguo al más reciente; column-reverse
+       los muestra del más reciente al más antiguo y se parte entre páginas */
+    .historial { display: flex; flex-direction: column-reverse; gap: 6pt; }
+    .evento { display: flex; gap: 10pt; border-left: 3pt solid #2d3a4a; padding: 6pt 8pt; background: #f4f6ff; }
+    .evento .hora { width: 90pt; flex-shrink: 0; color: #667; }
+    h2 { font-size: 12pt; margin: 18pt 0 6pt; }
+    /* wrap-reverse: la última línea de fotos queda arriba y las líneas se parten entre páginas */
+    .fotos { display: flex; flex-wrap: wrap-reverse; gap: 6pt; }
+    .fotos div { width: 31%; height: 70pt; background: #dde4ff; border: 1pt solid #99b; text-align: center; padding-top: 28pt; color: #557; }
+</style>
+</head>
+<body>
+<h1>Historial de la guía 000123451</h1>
+<p class="nota">Lista con <code>flex-direction: column-reverse</code>: el evento más reciente arriba, aunque en el HTML está al final.</p>
+<div class="historial">
+    <div class="evento"><div class="hora">01/12 08:00</div><div>Guía creada por el remitente</div></div>
+    <div class="evento"><div class="hora">01/12 10:30</div><div>Recogida en bodega del remitente</div></div>
+    <div class="evento"><div class="hora">01/12 18:00</div><div>Ingreso a centro de distribución Medellín</div></div>
+    <div class="evento"><div class="hora">02/12 02:15</div><div>Despachada en ruta nacional</div></div>
+    <div class="evento"><div class="hora">02/12 09:40</div><div>En tránsito: peaje Puerto Triunfo</div></div>
+    <div class="evento"><div class="hora">02/12 16:20</div><div>En tránsito: peaje Honda</div></div>
+    <div class="evento"><div class="hora">03/12 01:05</div><div>Ingreso a centro de distribución Bogotá</div></div>
+    <div class="evento"><div class="hora">03/12 06:30</div><div>Clasificada para zona norte</div></div>
+    <div class="evento"><div class="hora">03/12 08:10</div><div>Asignada al mensajero 214</div></div>
+    <div class="evento"><div class="hora">03/12 09:00</div><div>En reparto</div></div>
+    <div class="evento"><div class="hora">03/12 11:45</div><div>Intento de entrega: destinatario ausente</div></div>
+    <div class="evento"><div class="hora">03/12 12:00</div><div>Notificación enviada al destinatario</div></div>
+    <div class="evento"><div class="hora">04/12 08:30</div><div>Reprogramada para nueva entrega</div></div>
+    <div class="evento"><div class="hora">04/12 09:15</div><div>En reparto</div></div>
+    <div class="evento"><div class="hora">04/12 10:50</div><div>Entregada. Recibe: Juan Gómez</div></div>
+    <div class="evento"><div class="hora">04/12 11:00</div><div>Prueba de entrega digitalizada</div></div>
+    <div class="evento"><div class="hora">04/12 11:05</div><div>Guía cerrada</div></div>
+</div>
+
+<h2>Evidencias fotográficas (<code>flex-wrap: wrap-reverse</code>)</h2>
+<div class="fotos">
+    <div>Foto 1</div><div>Foto 2</div><div>Foto 3</div><div>Foto 4</div><div>Foto 5</div><div>Foto 6</div>
+    <div>Foto 7</div><div>Foto 8</div><div>Foto 9</div><div>Foto 10</div><div>Foto 11</div><div>Foto 12</div>
+    <div>Foto 13</div><div>Foto 14</div><div>Foto 15</div><div>Foto 16</div><div>Foto 17</div>
+</div>
+</body>
+</html>
