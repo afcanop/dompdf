@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<style>
+    body { font: 9pt Helvetica; }
+    h3 { margin: 6pt 0 2pt; font-size: 10pt; }
+    .f { display: flex; gap: 4pt; border: 1pt solid #999; padding: 4pt; }
+    .f > div { background: #dde8ff; border: 1pt solid #66a; padding: 3pt; }
+    .w > div { width: 50pt; }
+</style>
+</head>
+<body>
+
+<h3>flex: 1 / 2 / 1 (reparto del espacio libre)</h3>
+<div class="f"><div style="flex: 1">1</div><div style="flex: 2">2</div><div style="flex: 1">1</div></div>
+
+<h3>flex-shrink: 0 (el primero no se encoge)</h3>
+<div class="f"><div style="width: 300pt; flex-shrink: 0">fijo 300pt</div><div style="width: 400pt">se encoge</div></div>
+
+<h3>justify-content: flex-start</h3>
+<div class="f w" style="justify-content: flex-start"><div>A</div><div>B</div><div>C</div></div>
+<h3>justify-content: center</h3>
+<div class="f w" style="justify-content: center"><div>A</div><div>B</div><div>C</div></div>
+<h3>justify-content: flex-end</h3>
+<div class="f w" style="justify-content: flex-end"><div>A</div><div>B</div><div>C</div></div>
+<h3>justify-content: space-between</h3>
+<div class="f w" style="justify-content: space-between"><div>A</div><div>B</div><div>C</div></div>
+<h3>justify-content: space-around</h3>
+<div class="f w" style="justify-content: space-around"><div>A</div><div>B</div><div>C</div></div>
+<h3>justify-content: space-evenly</h3>
+<div class="f w" style="justify-content: space-evenly"><div>A</div><div>B</div><div>C</div></div>
+
+<h3>align-items: stretch (por defecto) y align-self</h3>
+<div class="f w" style="height: 50pt">
+    <div>stretch</div>
+    <div style="align-self: flex-start">start</div>
+    <div style="align-self: center">center</div>
+    <div style="align-self: flex-end">end</div>
+</div>
+
+<h3>flex-wrap: wrap con gap: 4pt 12pt</h3>
+<div class="f" style="flex-wrap: wrap; gap: 4pt 12pt">
+    <div style="flex: 1 0 30%">1</div><div style="flex: 1 0 30%">2</div><div style="flex: 1 0 30%">3</div>
+    <div style="flex: 1 0 30%">4</div><div style="flex: 1 0 30%">5</div>
+</div>
+
+<h3>order</h3>
+<div class="f w"><div style="order: 3">primero en el HTML</div><div style="order: 1">segundo</div><div style="order: 2">tercero</div></div>
+
+<h3>flex-direction: column con align-items: center</h3>
+<div class="f" style="flex-direction: column; align-items: center"><div>uno</div><div>un texto más largo</div></div>
+
+<h3>inline-flex</h3>
+<p>Estado: <span style="display: inline-flex; gap: 3pt; background: #fdd; padding: 2pt"><span>pago</span><span>pendiente</span></span> desde ayer.</p>
+
+</body>
+</html>

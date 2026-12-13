@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<style>
+    body { font: 10pt Helvetica; color: #223; }
+    .row { display: flex; gap: 12pt; margin-bottom: 14pt; }
+    header { justify-content: space-between; align-items: center; border-bottom: 2pt solid #335; padding-bottom: 8pt; }
+    header h1 { margin: 0; font-size: 22pt; }
+    .card { flex: 1; border: 1pt solid #99b; background: #f4f6ff; padding: 8pt; }
+    table { width: 100%; border-collapse: collapse; margin-bottom: 14pt; }
+    th, td { border-bottom: 1pt solid #ccd; padding: 4pt; text-align: left; }
+    .num { text-align: right; }
+    .totals { display: flex; flex-direction: column; align-items: flex-end; gap: 3pt; }
+    .line { display: flex; width: 180pt; justify-content: space-between; }
+</style>
+</head>
+<body>
+
+<header class="row">
+    <h1>FACTURA</h1>
+    <div style="text-align: right">No. 0001<br>Fecha: 2026-12-09</div>
+</header>
+
+<div class="row">
+    <div class="card"><b>Emisor</b><br>Empresa Ejemplo S.A.S.<br>Calle 1 # 2-3</div>
+    <div class="card"><b>Cliente</b><br>Cliente de Prueba<br>Carrera 4 # 5-6<br>Ciudad Ejemplo</div>
+    <div class="card"><b>Pago</b><br>Contado</div>
+</div>
+
+<table>
+    <tr><th>Producto</th><th class="num">Cantidad</th><th class="num">Valor</th></tr>
+    <tr><td>Servicio de diseño</td><td class="num">1</td><td class="num">500.000</td></tr>
+    <tr><td>Soporte mensual</td><td class="num">3</td><td class="num">300.000</td></tr>
+</table>
+
+<div class="totals">
+    <div class="line"><span>Subtotal</span><span>800.000</span></div>
+    <div class="line"><span>IVA 19%</span><span>152.000</span></div>
+    <div class="line"><b>Total</b><b>952.000</b></div>
+</div>
+
+</body>
+</html>

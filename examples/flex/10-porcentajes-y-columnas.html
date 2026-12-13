@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<style>
+    body { font: 10pt Helvetica; color: #223; }
+    h2 { font-size: 13pt; margin: 18pt 0 4pt; }
+    .nota { color: #667; margin: 0 0 8pt; }
+    code { color: #a33; }
+
+    /* Estadísticas: cada tarjeta se estira al alto de la más alta y su barra
+       usa height en porcentaje de ese alto */
+    .stats { display: flex; gap: 10pt; }
+    .stat { flex: 1; display: block; border: 1pt solid #dde; border-radius: 4pt; padding: 6pt; }
+    .stat .pista { height: 100%; position: relative; background: #f4f6ff; }
+    .stat .barra { background: #4a6fd1; color: #fff; font-weight: bold; padding: 3pt; }
+    .stat .grande { height: 110pt; }
+
+    /* Directorio: columnas con wrap y alto fijo; cada columna mide lo que su
+       nombre más largo y los items se estiran a ese ancho */
+    .indice {
+        display: flex; flex-direction: column; flex-wrap: wrap;
+        height: 110pt; gap: 4pt 8pt; align-content: flex-start;
+    }
+    .indice div { background: #e6ecff; border-left: 3pt solid #4a6fd1; padding: 3pt 6pt; height: 14pt; }
+    .indice .letra { background: #2d3a4a; color: #fff; font-weight: bold; }
+    .repartido { align-content: stretch; margin-top: 10pt; }
+</style>
+</head>
+<body>
+
+<h2>Alturas en porcentaje dentro de items estirados</h2>
+<p class="nota">Las tarjetas se estiran al alto de la más alta (110pt). Dentro de
+cada una, <code>height: 100%</code> toma ese alto. Antes se medía contra el
+espacio que quedaba en la página.</p>
+<div class="stats">
+    <div class="stat"><div class="pista"><div class="barra" style="height: 35%">35%</div></div></div>
+    <div class="stat"><div class="pista"><div class="barra" style="height: 60%">60%</div></div></div>
+    <div class="stat"><div class="pista"><div class="barra" style="height: 85%">85%</div></div></div>
+    <div class="stat"><div class="grande">Esta tarjeta mide 110pt y marca el alto de la fila.</div></div>
+</div>
+
+<h2>Columnas con <code>wrap</code>: los items toman el ancho de su columna</h2>
+<p class="nota">Con <code>align-content: flex-start</code>, cada columna mide lo
+que su item más ancho y los demás se estiran a ese ancho.</p>
+<div class="indice">
+    <div class="letra">A</div><div>Álvarez</div><div>Arango Restrepo</div><div>Ávila</div>
+    <div class="letra">B</div><div>Bermúdez</div><div>Botero</div>
+    <div class="letra">C</div><div>Cárdenas Villegas</div><div>Castro</div><div>Cifuentes</div>
+    <div class="letra">D</div><div>Duque</div>
+</div>
+
+<p class="nota" style="margin-top: 12pt">Con <code>align-content: stretch</code>
+(o <code>normal</code>), el ancho que sobra se reparte entre las columnas y sus
+items crecen con ellas.</p>
+<div class="indice repartido">
+    <div class="letra">A</div><div>Álvarez</div><div>Arango Restrepo</div><div>Ávila</div>
+    <div class="letra">B</div><div>Bermúdez</div><div>Botero</div>
+    <div class="letra">C</div><div>Cárdenas Villegas</div><div>Castro</div><div>Cifuentes</div>
+    <div class="letra">D</div><div>Duque</div>
+</div>
+
+</body>
+</html>

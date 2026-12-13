@@ -171,7 +171,7 @@ class Page extends AbstractFrameDecorator
 
         // If the frame is fixed-position or has a fixed-position parent
         // ignore the forced page break
-        if ($frame->get_style()->is_absolute()) {
+        if ($frame->get_style()->is_absolute() || $this->is_item_break_locked($frame)) {
             return false;
         }
         $p = $frame;
@@ -235,6 +235,28 @@ class Page extends AbstractFrameDecorator
 
                 return true;
             }
+        }
+
+        return false;
+    }
+
+    /**
+     * Whether flex or grid layout forbids a page break before or inside `$frame`.
+     *
+     * A flex column can break anywhere; a flex row or a grid only before the
+     * first item of a line; any other such container is not fragmented at all.
+     */
+    protected function is_item_break_locked(Frame $frame): bool
+    {
+        $child = $frame;
+        while ($p = $child->get_parent()) {
+            if ($p->get_style()->is_flex_or_grid_container()
+                && ($p->item_split === null
+                    || ($p->item_split === "row" && ($child !== $frame || !$child->can_break_before)))
+            ) {
+                return true;
+            }
+            $child = $p;
         }
 
         return false;
@@ -323,6 +345,10 @@ class Page extends AbstractFrameDecorator
     {
         Helpers::dompdf_debug("page-break", "_page_break_allowed(" . $frame->get_node()->nodeName . ")");
         $display = $frame->get_style()->display;
+
+        if ($this->is_item_break_locked($frame)) {
+            return false;
+        }
 
         // Block Frames (1):
         if ($frame->is_block_level() || $display === "-dompdf-image") {
@@ -577,7 +603,7 @@ class Page extends AbstractFrameDecorator
      */
     function check_page_break(Frame $frame)
     {
-        if ($this->_page_full || $frame->_already_pushed
+        if ($this->_page_full || $frame->_already_pushed || $this->is_item_break_locked($frame)
             // Never check for breaks on empty text nodes
             || ($frame->is_text_node() && $frame->get_node()->nodeValue === "")
         ) {

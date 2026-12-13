@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<style>
+    body { font: 10pt Helvetica; color: #223; }
+    h2 { font-size: 11pt; margin: 14pt 0 4pt; }
+    code { color: #a33; }
+    .f { display: flex; border: 1pt solid #99b; padding: 4pt; gap: 4pt; }
+    .f > div { background: #dde4ff; border: 1pt solid #557; padding: 4pt; }
+
+    /* Barra de navegación: logo a la izquierda, enlaces empujados a la derecha */
+    .nav { display: flex; align-items: center; background: #2d3a4a; color: #fff; padding: 8pt 12pt; }
+    .nav .logo { font-size: 14pt; font-weight: bold; }
+    .nav .primero { margin-left: auto; }
+    .nav span { padding-left: 14pt; }
+</style>
+</head>
+<body>
+
+<h2><code>margin-left: auto</code> empuja los enlaces a la derecha</h2>
+<div class="nav"><div class="logo">Empresa</div><span class="primero">Inicio</span><span>Productos</span><span>Contacto</span></div>
+
+<h2><code>margin: auto</code> centra en ambos ejes</h2>
+<div class="f" style="height: 60pt"><div style="margin: auto">Centrado</div></div>
+
+<h2><code>flex-direction: row-reverse</code></h2>
+<div class="f" style="flex-direction: row-reverse"><div>1</div><div>2</div><div>3</div></div>
+
+<h2><code>flex-direction: column-reverse</code></h2>
+<div class="f" style="flex-direction: column-reverse"><div>1 (primero en el HTML)</div><div>2</div><div>3</div></div>
+
+<h2><code>flex-wrap: wrap-reverse</code>: las líneas se apilan de abajo hacia arriba</h2>
+<div class="f" style="flex-wrap: wrap-reverse">
+    <div style="width: 30%">1</div><div style="width: 30%">2</div><div style="width: 30%">3</div>
+    <div style="width: 30%">4</div><div style="width: 30%">5</div>
+</div>
+
+<h2><code>align-items: baseline</code>: los textos comparten la línea base</h2>
+<div class="f" style="align-items: baseline">
+    <div style="font-size: 26pt">Total</div>
+    <div style="font-size: 10pt">a pagar</div>
+    <div style="font-size: 18pt; padding-top: 14pt">$ 952.000</div>
+</div>
+
+<h2>Comparación: <code>align-items: flex-start</code></h2>
+<div class="f" style="align-items: flex-start">
+    <div style="font-size: 26pt">Total</div>
+    <div style="font-size: 10pt">a pagar</div>
+    <div style="font-size: 18pt; padding-top: 14pt">$ 952.000</div>
+</div>
+
+</body>
+</html>

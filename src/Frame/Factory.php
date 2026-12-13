@@ -6,6 +6,7 @@
  */
 namespace Dompdf\Frame;
 
+use Dompdf\Css\Style;
 use Dompdf\Dompdf;
 use Dompdf\Exception;
 use Dompdf\Frame;
@@ -66,6 +67,7 @@ class Factory
     public static function decorate_frame(Frame $frame, Dompdf $dompdf, ?Frame $root = null): ?AbstractFrameDecorator
     {
         $style = $frame->get_style();
+        self::blockify_item($frame);
         $display = $style->display;
 
         switch ($display) {
@@ -80,6 +82,30 @@ class Factory
                 $positioner = "Inline";
                 $decorator = "Block";
                 $reflower = "Block";
+                break;
+
+            case "flex":
+                $positioner = "Block";
+                $decorator = "Block";
+                $reflower = "Flex";
+                break;
+
+            case "inline-flex":
+                $positioner = "Inline";
+                $decorator = "Block";
+                $reflower = "Flex";
+                break;
+
+            case "grid":
+                $positioner = "Block";
+                $decorator = "Block";
+                $reflower = "Grid";
+                break;
+
+            case "inline-grid":
+                $positioner = "Inline";
+                $decorator = "Block";
+                $reflower = "Grid";
                 break;
 
             case "inline":
@@ -242,6 +268,39 @@ class Factory
         }
 
         return $deco;
+    }
+
+    /**
+     * Flex and grid items are block-level and can't float.
+     * https://www.w3.org/TR/css-flexbox-1/#flex-items
+     */
+    protected static function blockify_item(Frame $frame): void
+    {
+        $parent = $frame->get_parent();
+        $style = $frame->get_style();
+
+        if (!$parent || $frame->is_text_node() || !$parent->get_style()->is_flex_or_grid_container() || $style->is_absolute()) {
+            return;
+        }
+
+        if ($style->float !== "none") {
+            $style->set_prop("float", "none", true);
+        }
+
+        $display = $style->display;
+        $blockified = [
+            "inline" => "block",
+            "inline-block" => "block",
+            "inline-flex" => "flex",
+            "inline-grid" => "grid",
+            "inline-table" => "table"
+        ];
+
+        if (isset($blockified[$display])) {
+            $style->set_prop("display", $blockified[$display], true);
+        } elseif (\in_array($display, Style::TABLE_INTERNAL_TYPES, true)) {
+            $style->set_prop("display", "block", true);
+        }
     }
 
     /**

@@ -142,6 +142,8 @@ abstract class AbstractFrameReflower
         // Margins of float/absolutely positioned/inline-level elements do not collapse
         if (!$frame->is_in_flow() || $frame->is_inline_level()
             || $frame->get_root() === $frame || $frame->get_parent() === $frame->get_root()
+            // Neither do the margins of flex and grid items
+            || $frame->get_parent()->get_style()->is_flex_or_grid_container()
         ) {
             return;
         }
@@ -188,7 +190,7 @@ abstract class AbstractFrameReflower
         }
 
         // Collapse our first child's margin, if there is no border or padding
-        if ($style->border_top_width == 0 && $style->length_in_pt($style->padding_top) == 0) {
+        if (!$style->is_flex_or_grid_container() && $style->border_top_width == 0 && $style->length_in_pt($style->padding_top) == 0) {
             $f = $this->_frame->get_first_child();
             if ( $f && !($f->is_block_level() && $f->is_in_flow()) ) {
                 while ($f = $f->get_next_sibling()) {
@@ -215,7 +217,7 @@ abstract class AbstractFrameReflower
         }
 
         // Collapse our last child's margin, if there is no border or padding
-        if ($style->border_bottom_width == 0 && $style->length_in_pt($style->padding_bottom) == 0) {
+        if (!$style->is_flex_or_grid_container() && $style->border_bottom_width == 0 && $style->length_in_pt($style->padding_bottom) == 0) {
             $l = $this->_frame->get_last_child();
             if ( $l && !($l->is_block_level() && $l->is_in_flow()) ) {
                 while ($l = $l->get_prev_sibling()) {

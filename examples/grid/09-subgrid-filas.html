@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<style>
+    body { font: 10pt Helvetica; color: #223; }
+    h2 { font-size: 11pt; margin: 14pt 0 6pt; }
+    code { color: #a33; }
+    /* Cada producto ocupa 4 filas de la rejilla padre y las comparte con
+       grid-template-rows: subgrid: títulos, descripciones, precios y botones
+       quedan alineados entre tarjetas aunque los textos tengan largos distintos */
+    .productos { display: grid; grid-template-columns: repeat(3, 1fr); column-gap: 10pt; }
+    .producto {
+        grid-row: span 4;
+        display: grid; grid-template-rows: subgrid;
+        border: 1pt solid #ccd; border-radius: 4pt; padding: 8pt;
+    }
+    .producto h3 { margin: 0; font-size: 12pt; padding-bottom: 4pt; border-bottom: 1pt solid #eef; }
+    .producto p { margin: 6pt 0; color: #556; }
+    .precio { font-size: 15pt; font-weight: bold; color: #2a5; }
+    .boton { align-self: end; margin-top: 8pt; background: #2d3a4a; color: #fff; text-align: center; padding: 5pt; border-radius: 3pt; }
+
+    /* Líneas con nombre heredadas por la subgrid y la n-ésima línea con nombre */
+    .tabla { display: grid; grid-template-columns: [etiqueta] 110pt repeat(4, [dato] 1fr) [fin]; row-gap: 4pt; margin-top: 6pt; }
+    .tabla .fila { grid-column: etiqueta / fin; display: grid; grid-template-columns: subgrid; border-bottom: 1pt solid #dde; padding-bottom: 3pt; }
+    .tabla .fila > div:first-child { grid-column: etiqueta; font-weight: bold; }
+    .tabla .total { grid-column: dato 3 / fin; background: #f4f6ff; text-align: right; padding: 3pt; }
+</style>
+</head>
+<body>
+
+<h2><code>grid-template-rows: subgrid</code>: filas alineadas entre tarjetas</h2>
+<div class="productos">
+    <div class="producto"><h3>Envío estándar</h3><p>Entrega en 3 a 5 días hábiles.</p><div class="precio">$ 12.000</div><div class="boton">Cotizar</div></div>
+    <div class="producto"><h3>Envío express con seguro incluido</h3><p>Entrega al día siguiente en ciudades principales, con rastreo en tiempo real y seguro hasta $ 2.000.000.</p><div class="precio">$ 28.000</div><div class="boton">Cotizar</div></div>
+    <div class="producto"><h3>Carga</h3><p>Para paquetes de más de 30 kg.</p><div class="precio">$ 95.000</div><div class="boton">Cotizar</div></div>
+</div>
+
+<h2>Subgrid con líneas con nombre heredadas y <code>grid-column: dato 3 / fin</code></h2>
+<div class="tabla">
+    <div class="fila"><div>Trimestre</div><div>T1</div><div>T2</div><div>T3</div><div>T4</div></div>
+    <div class="fila"><div>Envíos</div><div>1.204</div><div>1.388</div><div>1.512</div><div>1.950</div></div>
+    <div class="fila"><div>Devoluciones</div><div>31</div><div>28</div><div>40</div><div>35</div></div>
+    <div class="total">Segundo semestre: 3.462 envíos</div>
+</div>
+
+</body>
+</html>

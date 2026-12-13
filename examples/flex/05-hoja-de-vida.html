@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<style>
+    @page { margin: 0; }
+    body { margin: 0; font: 9.5pt Helvetica; color: #222; }
+    /* Dos columnas: barra lateral fija y contenido flexible */
+    .cv { display: flex; }
+    .lateral { width: 170pt; flex-shrink: 0; background: #2d3a4a; color: #eef; padding: 30pt 16pt; }
+    .contenido { flex: 1; padding: 30pt 24pt; }
+    .lateral h1 { font-size: 18pt; margin: 0; }
+    .lateral h3 { font-size: 10pt; text-transform: uppercase; border-bottom: 1pt solid #557; margin: 18pt 0 6pt; }
+    .habilidad { display: flex; justify-content: space-between; margin-bottom: 3pt; }
+    .estrellas { font-family: "DejaVu Sans"; } /* Helvetica no tiene ★ */
+    h2 { font-size: 12pt; color: #2d3a4a; border-bottom: 2pt solid #2d3a4a; margin: 0 0 8pt; }
+    .item { display: flex; gap: 10pt; margin-bottom: 10pt; }
+    .fecha { width: 70pt; flex-shrink: 0; color: #778; }
+    .item p { margin: 2pt 0 0; }
+</style>
+</head>
+<body>
+<div class="cv">
+    <div class="lateral">
+        <h1>Ana Pérez</h1>
+        <div>Desarrolladora Backend</div>
+        <h3>Contacto</h3>
+        <div>Medellín, Colombia</div>
+        <div>ana@ejemplo.com</div>
+        <h3>Habilidades</h3>
+        <div class="habilidad"><span>PHP</span><span class="estrellas">★★★★★</span></div>
+        <div class="habilidad"><span>Python</span><span class="estrellas">★★★★</span></div>
+        <div class="habilidad"><span>SQL</span><span class="estrellas">★★★★</span></div>
+        <div class="habilidad"><span>Docker</span><span class="estrellas">★★★</span></div>
+    </div>
+    <div class="contenido">
+        <h2>Experiencia</h2>
+        <div class="item"><div class="fecha">2023 - hoy</div><div><b>Líder técnico</b> · Empresa Ejemplo<p>Diseño de APIs, generación de documentos PDF y migración a contenedores.</p></div></div>
+        <div class="item"><div class="fecha">2020 - 2023</div><div><b>Desarrolladora</b> · Otra Empresa<p>Módulos de facturación y reportes para más de 200 clientes.</p></div></div>
+        <h2>Educación</h2>
+        <div class="item"><div class="fecha">2015 - 2020</div><div><b>Ingeniería de Sistemas</b><p>Universidad Ejemplo</p></div></div>
+    </div>
+</div>
+</body>
+</html>
